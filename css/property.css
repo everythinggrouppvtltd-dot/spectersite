@@ -100,15 +100,17 @@
    on the right; scroll progress through the steps scrubs the camera.
    Narrow: the view sticks under the header and the steps run beneath it. */
 .prop-show{
-  display:grid;grid-template-columns:minmax(0,1.42fr) minmax(0,.78fr);
+  display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,.7fr);
   gap:clamp(20px,3.4vw,48px);
   align-items:start;
 }
 .prop-show__stage{
   position:sticky;top:calc(var(--hdr-h) + 16px);
-  height:calc(100vh - var(--hdr-h) - 48px);
-  height:calc(100svh - var(--hdr-h) - 48px);
-  min-height:420px;max-height:760px;
+  /* cinematic 16:10 frame, but never taller than the screen allows */
+  aspect-ratio:16/10;height:auto;
+  max-height:calc(100vh - var(--hdr-h) - 48px);
+  max-height:calc(100svh - var(--hdr-h) - 48px);
+  min-height:320px;
 }
 .prop-view{
   position:relative;height:100%;
@@ -119,25 +121,104 @@
   overflow:hidden;
   box-shadow:0 22px 44px -34px rgba(0,0,0,.75);
 }
-.prop-view__still{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;}
-.prop-view__canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;opacity:0;transition:opacity .9s var(--ease);}
-.prop-view.is-live .prop-view__canvas{opacity:1;}
-.prop-view.is-live .prop-view__still{visibility:hidden;transition:visibility 0s .9s;}
-.prop-view__loading{
-  position:absolute;left:50%;bottom:62px;transform:translateX(-50%);
-  font-size:9px;letter-spacing:.2em;color:var(--s-ink-dim);opacity:0;transition:opacity .4s;pointer-events:none;
-}
-.prop-view.is-loading .prop-view__loading{opacity:.9;animation:propPulse 1.6s ease-in-out infinite;}
-@keyframes propPulse{50%{opacity:.35;}}
-/* lens: soft vignette + fine static grain over the render, under the HUD */
+/* ---- render frames: stacked, crossfaded, slow push-in driven by scroll ---- */
+.prop-frames{position:absolute;inset:0;overflow:hidden;background:#14110e;}
+.prop-frame{position:absolute;inset:0;margin:0;opacity:0;visibility:hidden;will-change:opacity;}
+.prop-frame:first-child{opacity:1;visibility:visible;}
+.prop-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform-origin:50% 55%;will-change:transform;backface-visibility:hidden;}
+.prop-frame[data-frame="2"]{background:#d6d4d0;}
+/* the plan sits inset so its dimensions clear the HUD and the stop buttons */
+.prop-frame[data-frame="2"] img,.prop-frame[data-frame="2"] .prop-planfx{object-fit:contain;transform:scale(.78);transform-origin:50% 52%;}
+html.reduced-motion .prop-frame{transition:opacity .6s ease,visibility .6s;}
+/* soft lens vignette over the renders, under the HUD */
 .prop-view::after{
   content:"";position:absolute;inset:0;pointer-events:none;z-index:1;
-  background:
-    radial-gradient(120% 100% at 50% 45%,transparent 55%,rgba(6,4,3,.55) 100%),
-    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .07 0'/></filter><rect width='140' height='140' filter='url(%23g)'/></svg>");
-  mix-blend-mode:normal;
+  background:radial-gradient(130% 110% at 50% 45%,transparent 62%,rgba(6,4,3,.42) 100%),
+             linear-gradient(180deg,rgba(6,4,3,.38) 0,transparent 18%,transparent 82%,rgba(6,4,3,.4) 100%);
 }
-.prop-view__hud,.prop-view__bar,.prop-view__stops,.prop-view__loading{z-index:2;}
+.prop-view.is-pano::after{background:linear-gradient(180deg,rgba(6,4,3,.35) 0,transparent 16%,transparent 84%,rgba(6,4,3,.35) 100%);}
+.prop-view__hud,.prop-view__bar,.prop-view__stops{z-index:3;}
+
+/* ---- plan overlay (frame 3) ---- */
+.prop-planfx{position:absolute;inset:0;width:100%;height:100%;z-index:2;}
+.prop-frame:not(.is-on) .prop-planfx{pointer-events:none;}
+.pfx-room{cursor:pointer;outline:none;}
+.pfx-room rect{fill:rgba(142,180,200,0);stroke:rgba(142,180,200,0);stroke-width:5;transition:fill .25s,stroke .25s;}
+.pfx-room:hover rect,.pfx-room:focus-visible rect{fill:rgba(142,180,200,.22);stroke:#8EB4C8;}
+.pfx-dim line{stroke:#3a332c;stroke-width:3;}
+.pfx-dim text,.pfx-scale text{font-family:var(--font-mono);font-size:34px;letter-spacing:.08em;fill:#3a332c;}
+.pfx-north circle{fill:rgba(244,239,230,.85);stroke:#3a332c;stroke-width:3;}
+.pfx-north path{fill:#3a332c;}
+.pfx-north text{font-family:var(--font-mono);font-size:30px;fill:#3a332c;}
+.pfx-scale rect{fill:#3a332c;stroke:#3a332c;stroke-width:3;}
+.pfx-scale rect.is-hollow{fill:rgba(244,239,230,.9);}
+.pfx-tip{opacity:0;transition:opacity .2s;pointer-events:none;}
+.pfx-tip.is-on{opacity:1;}
+.pfx-tip rect{fill:rgba(16,13,11,.88);}
+.pfx-tip__t{font-family:var(--font-display);font-size:44px;font-weight:500;fill:#f4efe6;}
+.pfx-tip__d{font-family:var(--font-mono);font-size:28px;letter-spacing:.06em;fill:#c9b79a;}
+
+/* ---- 360 ---- */
+.prop-360{
+  position:absolute;z-index:4;left:50%;top:50%;transform:translate(-50%,-50%);
+  display:inline-flex;align-items:center;gap:10px;
+  font-family:var(--font-mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;
+  padding:13px 20px;border-radius:999px;cursor:pointer;white-space:nowrap;
+  color:#100d0b;background:rgba(244,239,230,.92);border:0;
+  box-shadow:0 14px 34px -14px rgba(0,0,0,.6);
+  transition:transform .35s var(--ease),background-color .25s;
+}
+.prop-360 span{font-size:16px;line-height:1;}
+.prop-360:hover{background:#fff;transform:translate(-50%,-50%) scale(1.04);}
+.prop-360[hidden]{display:none;}
+.prop-view.is-pano .prop-360{display:none;}
+.prop-pano{position:absolute;inset:0;z-index:2;cursor:grab;touch-action:none;background:#14110e center/cover no-repeat;}
+.prop-pano[hidden]{display:none;}
+.prop-pano.is-drag{cursor:grabbing;}
+.prop-pano.is-flat{background-size:auto 100%;background-repeat:repeat-x;}
+.prop-pano.is-flat .prop-pano__canvas{display:none;}
+.prop-pano__canvas{position:absolute;inset:0;width:100%;height:100%;display:block;}
+.prop-pano.is-loading::before{content:"Loading 360°";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-family:var(--font-mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#e7e0d4;}
+.prop-pano__hint{position:absolute;left:50%;bottom:62px;transform:translateX(-50%);font-size:9.5px;color:#f4efe6;text-shadow:0 1px 8px rgba(0,0,0,.6);pointer-events:none;transition:opacity .5s;}
+.prop-pano__hint.is-gone{opacity:0;}
+.prop-pano__close{
+  position:absolute;right:14px;bottom:58px;z-index:3;
+  font-family:var(--font-mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;
+  padding:8px 13px;border-radius:999px;cursor:pointer;color:#f4efe6;
+  background:rgba(9,7,6,.6);border:1px solid rgba(244,239,230,.35);
+  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+}
+.prop-pano__spots{position:absolute;inset:0;pointer-events:none;}
+.prop-spot{
+  position:absolute;left:0;top:0;pointer-events:auto;
+  display:grid;justify-items:start;gap:4px;
+  margin:-11px 0 0 -11px;padding:0;border:0;background:none;cursor:pointer;color:#f4efe6;text-align:left;
+}
+.prop-spot i{display:block;width:22px;height:22px;border-radius:50%;background:rgba(244,239,230,.95);box-shadow:0 0 0 6px rgba(244,239,230,.28);animation:propSpot 2.2s ease-out infinite;}
+@keyframes propSpot{0%{box-shadow:0 0 0 0 rgba(244,239,230,.55);}100%{box-shadow:0 0 0 16px rgba(244,239,230,0);}}
+.prop-spot__t{font-family:var(--font-mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;padding:5px 9px;border-radius:999px;background:rgba(9,7,6,.66);white-space:nowrap;}
+.prop-spot__d{display:none;max-width:220px;font-size:12.5px;line-height:1.45;padding:9px 11px;border-radius:12px;background:rgba(9,7,6,.82);}
+.prop-spot.is-open .prop-spot__d{display:block;}
+@media (prefers-reduced-motion: reduce){ .prop-spot i{animation:none;} }
+
+/* ---- brochure gallery ---- */
+.prop-gallery{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.6vw,20px);
+  margin-top:clamp(28px,5vh,56px);
+}
+.prop-shot{margin:0;display:grid;gap:10px;}
+.prop-shot img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:16px;border:1px solid var(--line-strong);transition:transform .6s var(--ease);}
+.prop-shot:hover img{transform:scale(1.015);}
+.prop-shot figcaption{font-size:9.5px;letter-spacing:.16em;}
+@media (max-width:900px){
+  .prop-gallery{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:82%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;-webkit-overflow-scrolling:touch;}
+  .prop-shot{scroll-snap-align:start;}
+  .prop-360{font-size:10px;padding:11px 16px;}
+  .prop-pano__close{top:50px;bottom:auto;right:10px;}
+  .prop-pano__hint{top:54px;bottom:auto;left:12px;transform:none;}
+  .prop-spot__t{font-size:8.5px;}
+}
+@media (prefers-reduced-motion: reduce){ .prop-shot img{transition:none;} }
 .prop-view__hud{
   position:absolute;left:16px;right:16px;top:14px;
   display:flex;justify-content:space-between;align-items:flex-start;gap:12px;
@@ -181,7 +262,7 @@
 .prop-step:first-child{min-height:58vh;min-height:58svh;align-content:start;padding-top:clamp(28px,8vh,90px);}
 /* the last step is as tall as the sticky view, so the view stays pinned
    while the final station is shown */
-.prop-step:last-child{min-height:calc(100vh - 40px);min-height:calc(100svh - 40px);}
+.prop-step:last-child{min-height:72vh;min-height:72svh;}
 .prop-step.is-on{opacity:1;}
 .prop-step__k{display:flex;align-items:center;gap:10px;font-size:10px;}
 .prop-step__k span{
@@ -296,7 +377,7 @@
   .prop-show{grid-template-columns:1fr;gap:0;}
   .prop-show__stage{
     top:calc(var(--hdr-h) + 6px);z-index:2;
-    height:44vh;height:44svh;min-height:260px;max-height:440px;
+    aspect-ratio:16/11;height:auto;min-height:0;max-height:52svh;
   }
   .prop-show__steps{position:relative;z-index:1;}
   .prop-step,.prop-step:first-child,.prop-step:last-child{
