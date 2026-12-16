@@ -1,0 +1,2060 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Specter Automations — AI, Automation, NFC &amp; Software Systems</title>
+<meta name="description" content="Specter Automations builds AI assistants, WhatsApp automation, CRM software, NFC products and websites. Try the systems live: an interactive assistant, a working CRM preview and an NFC tap demo.">
+<link rel="canonical" href="https://specterautomations.in/">
+<meta name="theme-color" content="#01020a">
+<meta name="color-scheme" content="dark">
+<meta name="robots" content="index, follow">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Specter Automations">
+<meta property="og:title" content="Specter Automations — We make technology move.">
+<meta property="og:description" content="Specter Automations builds AI assistants, WhatsApp automation, CRM software, NFC products and websites. Try the systems live: an interactive assistant, a working CRM preview and an NFC tap demo.">
+<meta property="og:image" content="https://specterautomations.in/og-image.png">
+<meta property="og:image:alt" content="Specter Automations — Technology. Automation. Built for Business.">
+<meta property="og:url" content="https://specterautomations.in/">
+<meta property="og:locale" content="en_IN">
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Specter Automations — We make technology move.">
+<meta name="twitter:description" content="AI assistants, WhatsApp automation, CRM software, NFC products and websites. Everything on this page is something you can try.">
+<meta name="twitter:image" content="https://specterautomations.in/og-image.png">
+
+<link rel="icon" type="image/png" href="assets/img/favicon.png">
+
+<script src="js/perf-shim.js"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Specter Automations",
+  "url": "https://specterautomations.in/",
+  "email": "spectertechnologies9@gmail.com",
+  "telephone": "+91 95135 78910",
+  "description": "AI assistants, WhatsApp automation, CRM software, NFC products and websites.",
+  "areaServed": "IN",
+  "address": { "@type": "PostalAddress", "addressCountry": "IN" },
+  "sameAs": ["https://specterautomations.in/"]
+}
+</script>
+
+<link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/footer.css">
+<link rel="stylesheet" href="css/property.css">
+</head>
+<body class="is-loading">
+
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<!-- ============ LOADER ============ -->
+<div class="loader" id="loader" role="status" aria-live="polite" aria-label="Loading Specter Automations">
+  <div class="loader__inner">
+    <div class="loader__mark" aria-hidden="true"><img src="assets/img/specter-logo.png" alt="" width="76" height="76" decoding="async"></div>
+    <div class="loader__word" aria-hidden="true">
+      <span>S</span><span>P</span><span>E</span><span>C</span><span>T</span><span>E</span><span>R</span>
+    </div>
+    <div class="loader__meta">
+      <span class="loader__status">Calibrating optics</span>
+      <span class="loader__count"><span id="loaderPct">000</span></span>
+    </div>
+    <div class="loader__bar"><i id="loaderBar"></i></div>
+    <button type="button" class="loader__skip" id="loaderSkip">Click to skip</button>
+  </div>
+</div>
+
+<!-- ============ GLOBAL CHROME ============ -->
+<div class="progress" aria-hidden="true"><i id="scrollProgress"></i></div>
+<div class="fx-grain" aria-hidden="true"></div>
+<div class="sweep" id="navSweep" aria-hidden="true"></div>
+
+<div class="cur" id="cur" aria-hidden="true">
+  <svg class="cur__ring" id="curSvg" viewBox="-50 -50 100 100" aria-hidden="true" focusable="false">
+    <path class="cur__outline" id="curOutline" d=""></path>
+    <g id="curDecoWrap" class="cur__deco-wrap">
+      <path class="cur__deco" id="curDeco" d=""></path>
+    </g>
+  </svg>
+  <span class="cur__dot" id="curDot"></span>
+  <span class="cur__ripple" id="curRipple"></span>
+</div>
+
+<!-- ============ HEADER ============ -->
+<header class="hdr" id="header">
+  <div class="hdr__inner">
+    <a class="brand" href="#top" aria-label="Specter Automations, back to top">
+      <span class="brand__hex brand__logo" aria-hidden="true"><img src="assets/img/specter-logo.png" alt="" width="28" height="28" decoding="async"></span>
+      <span class="brand__name">Specter<span class="brand__name-dim">&nbsp;Automations</span></span>
+    </a>
+
+    <nav class="nav" aria-label="Primary">
+      <ol class="nav__list">
+        <li><a class="nav__link" href="#systems"><span class="nav__num">02</span><span class="nav__label">Systems</span></a></li>
+        <li><a class="nav__link" href="#lab"><span class="nav__num">03</span><span class="nav__label">Product Lab</span></a></li>
+        <li><a class="nav__link" href="#property"><span class="nav__num">04</span><span class="nav__label">3D Property</span></a></li>
+        <li><a class="nav__link" href="#work"><span class="nav__num">05</span><span class="nav__label">Work</span></a></li>
+        <li><a class="nav__link" href="#crm"><span class="nav__num">06</span><span class="nav__label">CRM</span></a></li>
+        <li><a class="nav__link" href="#nfc"><span class="nav__num">07</span><span class="nav__label">NFC</span></a></li>
+        <li><a class="nav__link" href="#method"><span class="nav__num">08</span><span class="nav__label">Method</span></a></li>
+        <li><a class="nav__link" href="#contact"><span class="nav__num">09</span><span class="nav__label">Start</span></a></li>
+      </ol>
+    </nav>
+
+    <a class="btn btn--ghost hdr__cta" href="#contact">
+      <span>Build with Specter</span>
+      <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+    </a>
+
+    <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+      <span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- full-screen circular reveal menu -->
+<div class="menu" id="mobileMenu" data-lenis-prevent role="dialog" aria-modal="true" aria-label="Site menu" hidden>
+  <div class="menu__bg" aria-hidden="true"></div>
+  <div class="menu__inner">
+    <p class="mono-label menu__eyebrow">Navigate</p>
+    <ol class="menu__list">
+      <li><a href="#top"><span>00</span>Intro</a></li>
+      <li><a href="#manifesto"><span>01</span>Manifesto</a></li>
+      <li><a href="#systems"><span>02</span>Systems</a></li>
+      <li><a href="#lab"><span>03</span>Product Lab</a></li>
+      <li><a href="#property"><span>04</span>3D Property</a></li>
+      <li><a href="#work"><span>05</span>Work</a></li>
+      <li><a href="#crm"><span>06</span>CRM</a></li>
+      <li><a href="#nfc"><span>07</span>NFC</a></li>
+      <li><a href="#method"><span>08</span>Method</a></li>
+      <li><a href="#contact"><span>09</span>Start</a></li>
+    </ol>
+    <div class="menu__foot">
+      <a class="btn btn--primary" href="#contact">Build with Specter</a>
+      <p class="menu__meta">Base: India &nbsp;·&nbsp; <span class="status-dot" aria-hidden="true"></span> Open for work</p>
+    </div>
+  </div>
+</div>
+
+<!-- ============ RAIL ============ -->
+<aside class="rail" id="rail" aria-label="Section navigation">
+  <div class="rail__line" aria-hidden="true"><i id="railFill"></i></div>
+  <ol class="rail__list">
+    <li><a class="rail__item" href="#top" data-rail="marquee"><span class="rail__tick"></span><span class="rail__label">Intro</span></a></li>
+    <li><a class="rail__item" href="#manifesto" data-rail="manifesto"><span class="rail__tick"></span><span class="rail__label">Manifesto</span></a></li>
+    <li><a class="rail__item" href="#systems" data-rail="systems"><span class="rail__tick"></span><span class="rail__label">Systems</span></a></li>
+    <li><a class="rail__item" href="#lab" data-rail="lab"><span class="rail__tick"></span><span class="rail__label">Product Lab</span></a></li>
+    <li><a class="rail__item" href="#property" data-rail="property"><span class="rail__tick"></span><span class="rail__label">3D Property</span></a></li>
+    <li><a class="rail__item" href="#work" data-rail="work"><span class="rail__tick"></span><span class="rail__label">Work</span></a></li>
+    <li><a class="rail__item" href="#crm" data-rail="crm"><span class="rail__tick"></span><span class="rail__label">CRM</span></a></li>
+    <li><a class="rail__item" href="#nfc" data-rail="nfc"><span class="rail__tick"></span><span class="rail__label">NFC</span></a></li>
+    <li><a class="rail__item" href="#method" data-rail="method"><span class="rail__tick"></span><span class="rail__label">Method</span></a></li>
+    <li><a class="rail__item" href="#contact" data-rail="contact"><span class="rail__tick"></span><span class="rail__label">Start</span></a></li>
+  </ol>
+</aside>
+
+<main id="main">
+  <!-- Persistent Earth canvas: fixed, behind hero + manifesto content -->
+  <div id="earthStage" class="is-hero" aria-hidden="true">
+    <canvas id="earthCanvas"></canvas>
+  </div>
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="top" aria-labelledby="heroTitle">
+    <div class="hero__stage" aria-hidden="true">
+      <div class="hero__vignette"></div>
+      <div class="hero__scan"></div>
+    </div>
+
+    <div class="hero__content">
+      <p class="hero__eyebrow"><span class="hero__eyebrow-line" aria-hidden="true"></span>Specter Automations</p>
+
+      <h1 class="hero__title" id="heroTitle">
+        <span class="line"><span class="word">We</span> <span class="word">don't</span> <span class="word">just</span> <span class="word">build</span> <span class="word">technology.</span></span>
+        <span class="line"><span class="word">We</span> <span class="word sweep-word" data-sweep>make it move.</span></span>
+      </h1>
+
+      <p class="hero__sub">Intelligence engineered. Systems automated. Experiences reimagined. Everything on this page is something you can try.</p>
+
+      <div class="hero__actions">
+        <a class="btn btn--primary magnetic" href="#contact">
+          <span>Discuss your project</span>
+          <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
+        </a>
+        <a class="btn btn--link" href="#lab">Enter the Product Lab <span aria-hidden="true">↗</span></a>
+        <a class="btn btn--link" href="#work">View live projects <span aria-hidden="true">↗</span></a>
+      </div>
+
+      <p class="hero__strip">
+        <span>Studio: AI · Automation · NFC · Software</span>
+        <span class="hero__strip-sep" aria-hidden="true">/</span>
+        <span>Base: India</span>
+        <span class="hero__strip-sep" aria-hidden="true">/</span>
+        <span>Status: <span class="status-dot" aria-hidden="true"></span> Open for work</span>
+      </p>
+    </div>
+
+    <a class="scroll-cue" href="#marquee" aria-label="Scroll to next section">
+      <span class="scroll-cue__txt">Scroll</span>
+      <span class="scroll-cue__track" aria-hidden="true"><i></i></span>
+    </a>
+    <div class="hero__edge-meta mono-label" aria-hidden="true">
+      <span>LEO / 408 km</span><span>23.4° AXIAL</span>
+    </div>
+  </section>
+
+  <!-- ============ 01 MARQUEE ============ -->
+  <section class="section section--marquee" id="marquee" aria-labelledby="marqueeTitle">
+    <h2 class="sr-only" id="marqueeTitle">What we build</h2>
+    <div class="ticker" data-ticker>
+      <div class="ticker__edge" aria-hidden="true"></div>
+      <div class="ticker__track" data-ticker-track>
+        <div class="ticker__group" data-ticker-group>
+          <span class="ticker__item">AI Assistants</span><span class="ticker__dot" aria-hidden="true"></span>
+          <span class="ticker__item is-outline">WhatsApp Automation</span><span class="ticker__dot" aria-hidden="true"></span>
+          <span class="ticker__item">CRM Software</span><span class="ticker__dot" aria-hidden="true"></span>
+          <span class="ticker__item is-outline">NFC Products</span><span class="ticker__dot" aria-hidden="true"></span>
+          <span class="ticker__item">Websites</span><span class="ticker__dot" aria-hidden="true"></span>
+          <span class="ticker__item is-outline">Knowledge Assistants</span><span class="ticker__dot" aria-hidden="true"></span>
+          <span class="ticker__item">Workflow Automation</span><span class="ticker__dot" aria-hidden="true"></span>
+        </div>
+      </div>
+    </div>
+    <p class="ticker__caption mono-label">AI · Automation · NFC · Software</p>
+  </section>
+
+  <!-- ============ 02 MANIFESTO ============ -->
+  <section class="section section--manifesto" id="manifesto" aria-labelledby="manifestoTitle">
+    <div class="mf-track">
+      <div class="mf-stage" id="mfStage">
+        <div class="mf-scrim" aria-hidden="true"></div>
+        <div class="wrap mf-wrap">
+          <p class="section__label scramble" data-scramble>— 01 MANIFESTO</p>
+
+          <h2 class="mf-statement" id="manifestoTitle" data-scroll-words data-mf-hot="systems">We turn messy daily operations into systems that run themselves.</h2>
+
+          <div class="mf-body">
+            <p class="mf-para" data-mf-fade>A number that answers. A card that opens the right page. A record that updates itself while you get on with the work. Once it is running, none of it needs your attention.</p>
+            <p class="mf-para" data-mf-fade>We start with the parts of your day that repeat, map how they actually run, then rebuild the joins between them. You keep the tools you already use; the work between them stops being manual.</p>
+          </div>
+
+          <div class="mf-principle" data-mf-fade>
+            <span class="mf-principle-label">Operating principle</span>
+            <p>Show it working before you buy it.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 01 SYSTEMS & SERVICES ============ -->
+  <section class="section--svc" id="systems" data-rail-section="systems" aria-labelledby="systemsTitle">
+    <h2 class="sr-only" id="systemsTitle">Systems &amp; Services</h2>
+
+    <div class="svc" id="svcStage" data-active="general">
+      <!-- ---------- background image layers (pre-rendered, crossfaded) ---------- -->
+      <div class="svc-bg" aria-hidden="true">
+        <!-- IMAGE SLOT: general — set SYS_IMAGES.general or src -->
+        <img class="svc-img is-on" data-slot="general" alt="" decoding="async">
+        <!-- IMAGE SLOT: S-01 — set SYS_IMAGES["S-01"] or src -->
+        <img class="svc-img" data-slot="S-01" alt="" loading="lazy" decoding="async">
+        <!-- IMAGE SLOT: S-02 — set SYS_IMAGES["S-02"] or src -->
+        <img class="svc-img" data-slot="S-02" alt="" loading="lazy" decoding="async">
+        <!-- IMAGE SLOT: S-03 — set SYS_IMAGES["S-03"] or src -->
+        <img class="svc-img" data-slot="S-03" alt="" loading="lazy" decoding="async">
+        <!-- IMAGE SLOT: S-04 — set SYS_IMAGES["S-04"] or src -->
+        <img class="svc-img" data-slot="S-04" alt="" loading="lazy" decoding="async">
+        <!-- IMAGE SLOT: S-05 — set SYS_IMAGES["S-05"] or src -->
+        <img class="svc-img" data-slot="S-05" alt="" loading="lazy" decoding="async">
+        <!-- IMAGE SLOT: S-06 — set SYS_IMAGES["S-06"] or src -->
+        <img class="svc-img" data-slot="S-06" alt="" loading="lazy" decoding="async">
+        <!-- IMAGE SLOT: S-07 — set SYS_IMAGES["S-07"] or src -->
+        <img class="svc-img" data-slot="S-07" alt="" loading="lazy" decoding="async">
+        <!-- IMAGE SLOT: S-08 — set SYS_IMAGES["S-08"] or src -->
+        <img class="svc-img" data-slot="S-08" alt="" loading="lazy" decoding="async">
+        <!-- IMAGE SLOT: S-09 — set SYS_IMAGES["S-09"] or src -->
+        <img class="svc-img" data-slot="S-09" alt="" loading="lazy" decoding="async">
+      </div>
+
+      <!-- ---------- legibility scrims ---------- -->
+      <div class="svc-scrim" aria-hidden="true"></div>
+      <div class="svc-tint" aria-hidden="true"></div>
+      <div class="svc-edges" aria-hidden="true"></div>
+
+      <div class="svc-inner">
+        <p class="svc-eyebrow" aria-hidden="true">Services</p>
+
+        <div class="svc-col">
+          <div class="svc-list" id="svcList">
+
+            <article class="sys-card" data-sys="S-01" data-accent="atmos" data-title="AI Assistants" data-status="Working product" data-target="#lab">
+              <button class="sys-card__btn" type="button" aria-haspopup="dialog" aria-expanded="false" data-open-sys>
+                <span class="sys-card__name">AI Assistants</span>
+                <span class="svc-row-data" hidden>
+                  <span class="sys-card__sub">Conversational &amp; voice AI</span>
+                  <span class="sys-card__desc">Assistants that know your services, hours, process and tone — and hand over to a person the moment it matters.</span>
+                  <span class="sys-card__tags"><span class="tag">Chat</span><span class="tag">Voice</span><span class="tag">Human handover</span><span class="tag">Property enquiries</span></span>
+                  <span class="sys-flow label">INPUT → ANSWER</span>
+                  <span class="sys-card__cta"><span class="sys-card__cta-text">Try AI assistant</span></span>
+                </span>
+              </button>
+              <template class="sys-card__extra" data-sys-extra>
+                <span class="svc-dialog__extra-h">Property Enquiry Automation</span>
+                <ol><li>Capture lead</li><li>Budget · location · BHK</li><li>Qualify</li><li>Book site visit</li><li>Brochure &amp; floor plan</li><li>Auto follow-up</li><li>Hand to sales</li></ol>
+                <a href="#lab" data-sys-extra-run="D">Run the Real Estate scenario →</a>
+              </template>
+            </article>
+
+            <article class="sys-card" data-sys="S-02" data-accent="aurora" data-title="WhatsApp Automation" data-status="Deployed" data-target="#lab">
+              <button class="sys-card__btn" type="button" aria-haspopup="dialog" aria-expanded="false" data-open-sys>
+                <span class="sys-card__name">WhatsApp Automation</span>
+                <span class="svc-row-data" hidden>
+                  <span class="sys-card__sub">Bookings, FAQs and reminders</span>
+                  <span class="sys-card__desc">The bot answers the routine questions, checks the calendar, books the slot and sends the reminder — inside the app people already use.</span>
+                  <span class="sys-card__tags"><span class="tag">Booking</span><span class="tag">Scheduling</span><span class="tag">Reminders</span></span>
+                  <span class="sys-flow label">MESSAGE → BOOKING</span>
+                  <span class="sys-card__cta"><span class="sys-card__cta-text">Run booking</span></span>
+                </span>
+              </button>
+            </article>
+
+            <article class="sys-card" data-sys="S-03" data-accent="atmos" data-title="CRM &amp; Business Software" data-status="Working product" data-target="#crm">
+              <button class="sys-card__btn" type="button" aria-haspopup="dialog" aria-expanded="false" data-open-sys>
+                <span class="sys-card__name">CRM &amp; Business Software</span>
+                <span class="svc-row-data" hidden>
+                  <span class="sys-card__sub">One place for the customer record</span>
+                  <span class="sys-card__desc">Inbox, pipeline, tasks and automations on one customer record, so the team stops rebuilding the same conversation in three tools.</span>
+                  <span class="sys-card__tags"><span class="tag">Inbox</span><span class="tag">Pipeline</span><span class="tag">Tasks</span><span class="tag">Automations</span></span>
+                  <span class="sys-flow label">ENQUIRY → RECORD</span>
+                  <span class="sys-card__cta"><span class="sys-card__cta-text">Explore CRM</span></span>
+                </span>
+              </button>
+            </article>
+
+            <article class="sys-card" data-sys="S-04" data-accent="sun" data-title="NFC Products" data-status="Prototype" data-target="#nfc">
+              <button class="sys-card__btn" type="button" aria-haspopup="dialog" aria-expanded="false" data-open-sys>
+                <span class="sys-card__name">NFC Products</span>
+                <span class="svc-row-data" hidden>
+                  <span class="sys-card__sub">Cards that start a process</span>
+                  <span class="sys-card__desc">A tap that opens the review page, the menu, the loyalty card or the right record — physical objects wired to real workflows.</span>
+                  <span class="sys-card__tags"><span class="tag">Business cards</span><span class="tag">Review taps</span><span class="tag">Menus</span><span class="tag">Loyalty</span></span>
+                  <span class="sys-flow label">TAP → PAGE</span>
+                  <span class="sys-card__cta"><span class="sys-card__cta-text">Experience NFC</span></span>
+                </span>
+              </button>
+            </article>
+
+            <article class="sys-card" data-sys="S-05" data-accent="teal" data-title="Websites" data-status="Delivered" data-target="#work">
+              <button class="sys-card__btn" type="button" aria-haspopup="dialog" aria-expanded="false" data-open-sys>
+                <span class="sys-card__name">Websites</span>
+                <span class="svc-row-data" hidden>
+                  <span class="sys-card__sub">Phone-first digital experiences</span>
+                  <span class="sys-card__desc">Fast, plain-spoken sites that load on a mid-range phone and tell a business owner exactly what happens next.</span>
+                  <span class="sys-card__tags"><span class="tag">Business sites</span><span class="tag">Profiles</span><span class="tag">Landing</span></span>
+                  <span class="sys-flow label">VISIT → ENQUIRY</span>
+                  <span class="sys-card__cta"><span class="sys-card__cta-text">View live</span></span>
+                </span>
+              </button>
+            </article>
+
+            <article class="sys-card" data-sys="S-09" data-accent="atmos" data-title="App Building" data-status="Working product" data-target="#contact">
+              <button class="sys-card__btn" type="button" aria-haspopup="dialog" aria-expanded="false" data-open-sys>
+                <span class="sys-card__name">App Building</span>
+                <span class="svc-row-data" hidden>
+                  <span class="sys-card__sub">Mobile &amp; web apps for your business</span>
+                  <span class="sys-card__desc">Android, iOS and web apps built around how your team and customers actually work — bookings, orders, loyalty, dashboards — shipped small, then grown.</span>
+                  <span class="sys-card__tags"><span class="tag">Android &amp; iOS</span><span class="tag">Web apps</span><span class="tag">Admin dashboards</span></span>
+                  <span class="sys-flow label">IDEA → LIVE APP</span>
+                  <span class="sys-card__cta"><span class="sys-card__cta-text">Plan your app</span></span>
+                </span>
+              </button>
+            </article>
+
+            <article class="sys-card" data-sys="S-06" data-accent="violet" data-title="Knowledge Assistants" data-status="Internal prototype" data-target="#rag">
+              <button class="sys-card__btn" type="button" aria-haspopup="dialog" aria-expanded="false" data-open-sys>
+                <span class="sys-card__name">Knowledge Assistants</span>
+                <span class="svc-row-data" hidden>
+                  <span class="sys-card__sub">RAG and clinic AI</span>
+                  <span class="sys-card__desc">Answers pulled from your own documents, with the source shown — retrieval, structured knowledge and a Python API behind it.</span>
+                  <span class="sys-card__tags"><span class="tag">Retrieval</span><span class="tag">Structured knowledge</span><span class="tag">Python API</span></span>
+                  <span class="sys-flow label">DOCUMENTS → ANSWER</span>
+                  <span class="sys-card__cta"><span class="sys-card__cta-text">See architecture</span></span>
+                </span>
+              </button>
+            </article>
+
+            <article class="sys-card" data-sys="S-07" data-accent="sun" data-title="Custom Software &amp; Hardware" data-status="Prototype" data-target="#contact">
+              <button class="sys-card__btn" type="button" aria-haspopup="dialog" aria-expanded="false" data-open-sys>
+                <span class="sys-card__name">Custom Software &amp; Hardware</span>
+                <span class="svc-row-data" hidden>
+                  <span class="sys-card__sub">Prototypes that leave the screen</span>
+                  <span class="sys-card__desc">Internal tools, dashboards and reader prototypes — built to answer one question, then hardened if the answer is yes.</span>
+                  <span class="sys-card__tags"><span class="tag">Internal tools</span><span class="tag">Dashboards</span><span class="tag">Reader prototypes</span></span>
+                  <span class="sys-flow label">IDEA → PROTOTYPE</span>
+                  <span class="sys-card__cta"><span class="sys-card__cta-text">Describe idea</span></span>
+                </span>
+              </button>
+            </article>
+
+            <article class="sys-card" data-sys="S-08" data-accent="aurora" data-title="Workflow Automation" data-status="Deployed" data-target="#method">
+              <button class="sys-card__btn" type="button" aria-haspopup="dialog" aria-expanded="false" data-open-sys>
+                <span class="sys-card__name">Workflow Automation</span>
+                <span class="svc-row-data" hidden>
+                  <span class="sys-card__sub">Integrations that hold under load</span>
+                  <span class="sys-card__desc">Process mapping, integrations and visible failure handling, so an exception lands on a desk instead of disappearing into a log file.</span>
+                  <span class="sys-card__tags"><span class="tag">Process mapping</span><span class="tag">Integrations</span><span class="tag">Visible failure</span></span>
+                  <span class="sys-flow label">TRIGGER → RECORD</span>
+                  <span class="sys-card__cta"><span class="sys-card__cta-text">How we build</span></span>
+                </span>
+              </button>
+            </article>
+
+          </div>
+
+          <!-- ---------- active service description ---------- -->
+          <div class="svc-detail" id="svcDetail" data-state="general">
+            <p class="svc-detail__desc" id="svcDesc">Nine systems we build — point at any of them.</p>
+            <p class="svc-detail__meta" id="svcMeta"></p>
+            <a class="svc-detail__link" id="svcLink" href="#contact" hidden>
+              <span id="svcLinkText">Start</span> <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider" data-divider aria-hidden="true"><span class="divider__glint"></span></div>
+
+  <!-- ============ 03 PRODUCT LAB ============ -->
+  <section class="section section--lab" id="lab" aria-labelledby="labTitle">
+    <div class="wrap">
+      <div class="lab__head">
+        <p class="section__label scramble" data-scramble>— 03 PRODUCT LAB</p>
+        <h2 class="lab__title" id="labTitle">Don’t read about it. Talk to it.</h2>
+        <p class="lab__sub">Pick a business, pick a scenario, and ask what a customer would ask.</p>
+      </div>
+
+      <div class="lab__grid">
+
+        <!-- ============ LEFT: personaliser + scenarios ============ -->
+        <div class="lab__left">
+          <div class="lab-person" data-lab-person>
+            <details class="lab-person__d" data-lab-person-d>
+              <summary class="lab-person__sum">
+                <span>Try it with your business</span>
+                <i class="lab-person__chev" aria-hidden="true"></i>
+              </summary>
+              <div class="lab-person__body">
+                <label class="lab-person__label" for="labBizName">Your business name</label>
+                <input class="input lab-person__input" id="labBizName" data-lab-biz-name type="text"
+                       maxlength="28" placeholder="Lumen Dental" autocomplete="off" spellcheck="false">
+                <p class="lab-person__hint">Stays on this page. Nothing is sent or stored.</p>
+
+                <span class="lab-person__label" id="labTypeLabel">Business type</span>
+                <div class="lab-seg" role="group" aria-labelledby="labTypeLabel" data-lab-types></div>
+
+                <div class="lab-person__actions">
+                  <button class="btn btn--primary btn--sm" type="button" data-lab-apply>Apply</button>
+                  <button class="btn btn--ghost btn--sm" type="button" data-lab-reset-demo>Reset to demo clinic</button>
+                </div>
+              </div>
+            </details>
+          </div>
+
+          <div class="lab__panel-head">
+            <p class="mono-label">Scenario</p>
+            <span class="lab-pill"><i aria-hidden="true"></i>Simulated demo</span>
+          </div>
+
+          <div class="scenario-list" role="tablist" aria-orientation="vertical" aria-label="Choose a demo scenario" data-lab-scenarios>
+            <button class="scenario is-active" type="button" role="tab" aria-selected="true" tabindex="0"
+                    aria-controls="labPhone" data-scene="A">
+              <span class="scenario__key">A</span>
+              <span class="scenario__body">
+                <strong>Business Assistant</strong>
+                <span>Hours, prices, services and FAQs — answered in seconds.</span>
+              </span>
+              <span class="scenario__run">Run</span>
+            </button>
+            <button class="scenario" type="button" role="tab" aria-selected="false" tabindex="-1"
+                    aria-controls="labPhone" data-scene="B">
+              <span class="scenario__key">B</span>
+              <span class="scenario__body">
+                <strong>Appointment Booking</strong>
+                <span>Pick a service, a day and a time. Watch the calendar resolve.</span>
+              </span>
+              <span class="scenario__run">Run</span>
+            </button>
+            <button class="scenario" type="button" role="tab" aria-selected="false" tabindex="-1"
+                    aria-controls="labPhone" data-scene="C">
+              <span class="scenario__key">C</span>
+              <span class="scenario__body">
+                <strong>Sales Assistant</strong>
+                <span>Tell it what still eats your week. It qualifies the project.</span>
+              </span>
+              <span class="scenario__run">Run</span>
+            </button>
+            <button class="scenario" type="button" role="tab" aria-selected="false" tabindex="-1"
+                    aria-controls="labPhone" data-scene="D">
+              <span class="scenario__key">D</span>
+              <span class="scenario__body">
+                <strong>Real Estate</strong>
+                <span>A property enquiry, from budget and BHK to a booked site visit.</span>
+              </span>
+              <span class="scenario__run">Run</span>
+            </button>
+          </div>
+
+          <button class="lab-reset btn btn--ghost btn--sm" type="button" data-lab-reset>Start over</button>
+        </div>
+
+        <!-- ============ CENTRE: phone ============ -->
+        <div class="lab__phone-col">
+          <div class="phone" id="labPhone" data-phone>
+            <div class="phone__glow" aria-hidden="true"></div>
+            <div class="phone__body">
+              <span class="phone__notch" aria-hidden="true"></span>
+              <div class="phone__screen">
+                <div class="phone__statusbar" aria-hidden="true">
+                  <span data-clock>9:41</span>
+                  <span class="phone__icons">▮▮ ▮ <b>100%</b></span>
+                </div>
+
+                <div class="phone__chat" data-phone-chat>
+                  <div class="phone__chat-top">
+                    <span class="phone__avatar" data-chat-avatar aria-hidden="true">LD</span>
+                    <div>
+                      <strong data-chat-name>Lumen Dental</strong>
+                      <span data-chat-status>demo · scripted</span>
+                    </div>
+                    <button class="phone__close" type="button" data-lab-reset aria-label="Restart conversation">↺</button>
+                  </div>
+                  <div class="phone__log" data-chat-log role="log" aria-live="polite" aria-label="Demo conversation"></div>
+                  <div class="phone__quick" data-chat-quick></div>
+                  <form class="phone__form" data-chat-form>
+                    <label class="sr-only" for="labChatField">Type a message</label>
+                    <input class="phone__input" id="labChatField" data-chat-input type="text"
+                           autocomplete="off" placeholder="Type a message…" maxlength="240">
+                    <button class="phone__send" type="submit" aria-label="Send message">↑</button>
+                  </form>
+                  <p class="phone__micro mono-label">Nothing is sent · scripted demo</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p class="lab-tag">
+            <span class="lab-pill"><i aria-hidden="true"></i>Simulated demo</span>
+            <span class="lab-tag__note">Replies are scripted in your browser.</span>
+          </p>
+          <div class="lab-controls" id="labControls" data-lab-controls>
+            <button class="lab-play btn btn--primary btn--sm" type="button" data-ghost-play
+                    aria-label="Watch a guided demo of this scenario">
+              <span data-ghost-play-label>▶ Watch demo</span>
+            </button>
+            <label class="lab-switch">
+              <input type="checkbox" data-ghost-auto checked>
+              <span class="lab-switch__track" aria-hidden="true"><span class="lab-switch__dot"></span></span>
+              <span class="lab-switch__text">Auto-play on scroll</span>
+            </label>
+            <p class="lab-status" data-ghost-status role="status" aria-live="polite"></p>
+          </div>
+        </div>
+
+        <!-- ============ RIGHT: tabbed panel ============ -->
+        <div class="lab__panel">
+          <div class="lab-tabs" role="tablist" aria-label="Demo detail" data-lab-tabs>
+            <button class="lab-tab is-on" type="button" role="tab" id="labTabOwner" aria-controls="labOwner"
+                    aria-selected="true" tabindex="0" data-lab-tab="owner">Owner view</button>
+            <button class="lab-tab" type="button" role="tab" id="labTabHow" aria-controls="labFlow"
+                    aria-selected="false" tabindex="-1" data-lab-tab="how">How it works</button>
+            <button class="lab-tab" type="button" role="tab" id="labTabTech" aria-controls="labTech"
+                    aria-selected="false" tabindex="-1" data-lab-tab="tech">Technical</button>
+          </div>
+
+          <div class="lab-pane" role="tabpanel" id="labOwner" aria-labelledby="labTabOwner" tabindex="0">
+            <div class="lab-own" data-lab-owner>
+              <div class="lab-own__head">
+                <span class="lab-own__cap">Owner view · simulated</span>
+                <span class="lab-own__live"><i aria-hidden="true"></i><span data-own-live>Watching the demo</span></span>
+              </div>
+              <div class="lab-own__metrics">
+                <div class="lab-own__metric"><strong data-own-auto>0</strong><span>Answered automatically</span></div>
+                <div class="lab-own__metric"><strong data-own-hand>0</strong><span>Passed to a person</span></div>
+                <div class="lab-own__metric"><strong>under 1 s</strong><span>First reply (simulated)</span></div>
+              </div>
+              <div class="lab-own__main" data-own-main>
+                <p class="lab-empty">The back office fills in as the demo runs.</p>
+              </div>
+              <div class="lab-own__lane" data-own-needs hidden>
+                <p class="lab-own__lane-h">Needs a person</p>
+                <div class="lab-own__lane-list" data-own-needs-list></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="lab-pane" role="tabpanel" id="labFlow" aria-labelledby="labTabHow" tabindex="0" data-lab-flow hidden>
+            <div class="lab-flow">
+              <div class="lab-step" data-step="heard">
+                <span class="lab-step__n" aria-hidden="true">1</span>
+                <div class="lab-step__body">
+                  <span class="lab-step__k">Heard</span>
+                  <p class="lab-step__v">Waiting for your first message…</p>
+                </div>
+              </div>
+              <div class="lab-step" data-step="understood">
+                <span class="lab-step__n" aria-hidden="true">2</span>
+                <div class="lab-step__body">
+                  <span class="lab-step__k">Understood</span>
+                  <p class="lab-step__v">—</p>
+                </div>
+              </div>
+              <div class="lab-step" data-step="checked">
+                <span class="lab-step__n" aria-hidden="true">3</span>
+                <div class="lab-step__body">
+                  <span class="lab-step__k">Checked</span>
+                  <p class="lab-step__v">—</p>
+                </div>
+              </div>
+              <div class="lab-step" data-step="outcome">
+                <span class="lab-step__n" aria-hidden="true">4</span>
+                <div class="lab-step__body">
+                  <span class="lab-step__k">Replied</span>
+                  <p class="lab-step__v">—</p>
+                </div>
+              </div>
+            </div>
+            <p class="lab-caption">Every reply follows the same four steps. The wording is generated from the rules that matched.</p>
+          </div>
+
+          <div class="lab-pane" role="tabpanel" id="labTech" aria-labelledby="labTabTech" tabindex="0" hidden>
+            <div class="trace">
+              <div class="trace__head">
+                <p class="mono-label">Rule engine</p>
+                <span class="lab-pill lab-pill--dim"><i aria-hidden="true"></i>simulated</span>
+              </div>
+              <pre class="trace__log" data-lab-tech aria-live="off" aria-label="Rule engine trace"><code>idle       awaiting message</code></pre>
+              <div class="trace__foot">
+                <span class="trace__dot" aria-hidden="true"></span>
+                <span data-lab-tech-state>scene A · ready</span>
+              </div>
+            </div>
+            <p class="lab-caption">Illustrative trace from a scripted engine.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ---------- PROPERTY ENQUIRY AUTOMATION (scenario D, explained) ---------- -->
+      <div class="lab-prop" data-lab-prop aria-labelledby="labPropTitle">
+        <div class="lab-prop__head">
+          <div>
+            <p class="mono-label">AI Assistants · for real estate</p>
+            <h3 class="lab-prop__title" id="labPropTitle">Property Enquiry Automation</h3>
+            <p class="lab-prop__sub">Every enquiry from an ad, a portal or your website gets the same fast, complete reply, at 11 pm as much as 11 am. The assistant does the first conversation and the paperwork; your sales team gets leads that are ready to visit.</p>
+          </div>
+          <div class="lab-prop__head-actions">
+            <button class="btn btn--primary btn--sm" type="button" data-lab-prop-run="watch">▶ Watch the property demo</button>
+            <button class="btn btn--ghost btn--sm" type="button" data-lab-prop-run="try">Try it yourself</button>
+          </div>
+        </div>
+        <ol class="lab-prop__steps">
+          <li class="lab-prop__step" data-lab-prop-step><span class="lab-prop__n">1</span><span class="lab-prop__k">Capture the lead</span><span class="lab-prop__v">Every enquiry becomes a record, with its source, before the first reply.</span></li>
+          <li class="lab-prop__step" data-lab-prop-step><span class="lab-prop__n">2</span><span class="lab-prop__k">Budget, location, BHK</span><span class="lab-prop__v">Asked one at a time, in plain language. Anything already said is not asked again.</span></li>
+          <li class="lab-prop__step" data-lab-prop-step><span class="lab-prop__n">3</span><span class="lab-prop__k">Qualify</span><span class="lab-prop__v">Matched against your inventory and price bands, then marked hot, warm or nurture.</span></li>
+          <li class="lab-prop__step" data-lab-prop-step><span class="lab-prop__n">4</span><span class="lab-prop__k">Book a site visit</span><span class="lab-prop__v">Open slots from the sales calendar, booked inside the chat.</span></li>
+          <li class="lab-prop__step" data-lab-prop-step><span class="lab-prop__n">5</span><span class="lab-prop__k">Send brochure &amp; plans</span><span class="lab-prop__v">The brochure, the floor plan of the shortlisted unit and a location pin.</span></li>
+          <li class="lab-prop__step" data-lab-prop-step><span class="lab-prop__n">6</span><span class="lab-prop__k">Follow up</span><span class="lab-prop__v">Reminder the day before, pin on the day, check-in after. No one has to remember.</span></li>
+          <li class="lab-prop__step" data-lab-prop-step><span class="lab-prop__n">7</span><span class="lab-prop__k">Hand over to sales</span><span class="lab-prop__v">An agent takes over with the full conversation and shortlist attached.</span></li>
+        </ol>
+        <div class="lab-prop__foot">
+          <p class="lab-prop__note" data-lab-prop-status role="status" aria-live="polite">Run the Real Estate scenario to watch each step light up.</p>
+          <a class="btn btn--ghost btn--sm" href="#property">See the 3D property experiences ↓</a>
+        </div>
+      </div>
+
+      <div class="lab-cta" data-lab-cta aria-live="polite">
+        <div class="lab-cta__body">
+          <p class="lab-cta__eyebrow"><span class="lab-pill lab-pill--dim"><i aria-hidden="true"></i>Simulated demo</span></p>
+          <p class="lab-cta__title">Want this answering your customers?</p>
+          <p class="lab-cta__copy">You have just seen the shape of it: replies from your own details, a handover when it matters, and a record of what happened. The real version runs on a server-side AI and your live business data.</p>
+          <div class="lab-cta__actions">
+            <a class="btn btn--primary btn--sm" data-cta-wa href="https://wa.me/919513578910" target="_blank" rel="noopener noreferrer">Talk to Specter on WhatsApp ↗</a>
+            <a class="btn btn--ghost btn--sm" data-cta-method href="#method">How we build</a>
+            <a class="btn btn--ghost btn--sm" data-cta-start href="#contact">Start a project</a>
+          </div>
+          <p class="lab-cta__note">No pressure and no rush. The demo is here whenever you want to try another scenario.</p>
+        </div>
+        <a class="lab-cta__mini" data-cta-mini href="https://wa.me/919513578910" target="_blank" rel="noopener noreferrer">Get this for my business ↗</a>
+      </div>
+
+      <details class="lab-how" data-lab-how>
+        <summary class="lab-how__sum">How this demo works</summary>
+        <p class="lab-how__body">
+          Replies come from a scripted engine running in the browser. No message is sent, no appointment is created,
+          nothing typed leaves the page. Production assistants run on a server-side AI and real business data.
+          Anonymous interaction counts may be measured; typed text and your business name are never sent.
+        </p>
+      </details>
+    </div>
+  </section>
+
+  <div class="divider" data-divider aria-hidden="true"><span class="divider__glint"></span></div>
+
+  <!-- ============ 04 3D PROPERTY ============
+       Real estate showcase: a scroll-scrubbed Three.js walkthrough of one
+       illustrative apartment, plus an interactive floor plate. Behaviour lives
+       in js/property.js, styles in css/property.css. Every unit, area and
+       layout here is a placeholder, labelled as such on the page. -->
+  <section class="section section--property" id="property" aria-labelledby="propertyTitle">
+    <div class="wrap">
+      <div class="prop__head">
+        <div>
+          <p class="section__label scramble" data-scramble>— 04 3D PROPERTY</p>
+          <h2 class="prop__title" id="propertyTitle">Let buyers walk the home before it’s built.</h2>
+          <p class="prop__sub">3D websites, walkthroughs and interactive plans for real estate developers and agents. The enquiry arrives already knowing the layout, the light and the unit they want.</p>
+        </div>
+        <div class="prop__head-side">
+          <span class="lab-pill prop-pill"><i aria-hidden="true"></i>Illustrative model</span>
+          <p class="prop__head-note">Scroll to walk through it. Nothing on this model is a real listing.</p>
+        </div>
+      </div>
+
+      <!-- ---------- scroll-driven walkthrough ---------- -->
+      <div class="prop-show" data-prop-show>
+        <div class="prop-show__stage">
+          <div class="prop-view" data-prop-view>
+            <canvas class="prop-view__canvas" data-prop-canvas aria-hidden="true"></canvas>
+            <div class="prop-view__fallback" data-prop-fallback hidden></div>
+            <div class="prop-view__hud" aria-hidden="true">
+              <span class="prop-view__cap mono-label">3D walkthrough · <b data-prop-room>Entrance</b></span>
+              <span class="prop-view__count mono-label"><b data-prop-idx>01</b> / 05</span>
+            </div>
+            <div class="prop-view__bar" aria-hidden="true"><i data-prop-bar></i></div>
+            <ol class="prop-view__stops" aria-label="Jump to a stop in the walkthrough" data-prop-stops>
+              <li><button type="button" class="prop-stop is-on" data-prop-go="0" aria-current="step"><span>01</span>Walkthrough</button></li>
+              <li><button type="button" class="prop-stop" data-prop-go="1"><span>02</span>Tour</button></li>
+              <li><button type="button" class="prop-stop" data-prop-go="2"><span>03</span>Plan</button></li>
+              <li><button type="button" class="prop-stop" data-prop-go="3"><span>04</span>Cut-away</button></li>
+              <li><button type="button" class="prop-stop" data-prop-go="4"><span>05</span>Overview</button></li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="prop-show__steps">
+          <article class="prop-step is-on" data-prop-step="0">
+            <p class="prop-step__k mono-label"><span>01</span> 3D website</p>
+            <h3 class="prop-step__t">3D websites &amp; virtual apartment walkthroughs</h3>
+            <p class="prop-step__d">A launch site where the buyer steps through the front door of the show flat from their phone, before the sample flat is even finished.</p>
+            <p class="prop-step__tags"><span class="chip">WebGL</span><span class="chip">Phone-first</span><span class="chip">Show-flat walkthrough</span></p>
+          </article>
+          <article class="prop-step" data-prop-step="1">
+            <p class="prop-step__k mono-label"><span>02</span> Scroll tour</p>
+            <h3 class="prop-step__t">Scroll-controlled property tours</h3>
+            <p class="prop-step__d">The page is the tour. Scrolling moves the camera room to room, like this one, so the story runs in the order you choose: living room, kitchen, then the balcony view.</p>
+            <p class="prop-step__tags"><span class="chip">Scroll-driven</span><span class="chip">Guided story</span><span class="chip">No app install</span></p>
+          </article>
+          <article class="prop-step" data-prop-step="2">
+            <p class="prop-step__k mono-label"><span>03</span> Floor plan</p>
+            <h3 class="prop-step__t">Interactive floor plans</h3>
+            <p class="prop-step__d">Every unit is clickable: BHK, carpet area, facing and availability on hover, with “book a site visit” right from the unit. Try the floor plate below.</p>
+            <p class="prop-step__tags"><span class="chip">Unit picker</span><span class="chip">Availability</span><span class="chip">Lead capture</span></p>
+          </article>
+          <article class="prop-step" data-prop-step="3">
+            <p class="prop-step__k mono-label"><span>04</span> Visualisation</p>
+            <h3 class="prop-step__t">3D architectural visualisation</h3>
+            <p class="prop-step__d">Dollhouse cut-aways, furnished interiors and daylight views built from your architect’s drawings, reused on the website, in brochures and in ads.</p>
+            <p class="prop-step__tags"><span class="chip">Cut-aways</span><span class="chip">Interiors</span><span class="chip">Stills &amp; video</span></p>
+          </article>
+          <article class="prop-step" data-prop-step="4">
+            <p class="prop-step__k mono-label"><span>05</span> Plan overview</p>
+            <h3 class="prop-step__t">Real estate plan overview website</h3>
+            <p class="prop-step__d">One site for the whole project: towers, floors, amenities and the master plan, each linked down to the plan of the unit inside it.</p>
+            <p class="prop-step__tags"><span class="chip">Master plan</span><span class="chip">Tower → floor → unit</span><span class="chip">Amenities</span></p>
+          </article>
+        </div>
+      </div>
+
+      <!-- ---------- interactive floor plate ---------- -->
+      <div class="prop-plan" data-prop-plan>
+        <div class="prop-plan__head">
+          <div>
+            <p class="mono-label">Interactive floor plan</p>
+            <h3 class="prop-plan__title">Tower B · Level 12 <span>(placeholder project)</span></h3>
+          </div>
+          <div class="prop-plan__filters" role="group" aria-label="Filter units by size" data-prop-filters>
+            <button type="button" class="chip is-on" data-prop-filter="all" aria-pressed="true">All</button>
+            <button type="button" class="chip" data-prop-filter="2" aria-pressed="false">2 BHK</button>
+            <button type="button" class="chip" data-prop-filter="3" aria-pressed="false">3 BHK</button>
+            <button type="button" class="chip" data-prop-filter="4" aria-pressed="false">4 BHK</button>
+          </div>
+        </div>
+
+        <div class="prop-plan__grid">
+          <div class="prop-plan__map">
+            <svg class="prop-plan__svg" data-prop-svg viewBox="0 0 960 520" role="group" aria-label="Floor plate with six units. Hover, tap or use Tab and Enter to see a unit."></svg>
+            <p class="prop-plan__legend" aria-hidden="true">
+              <span class="is-avail"><i></i>Available</span>
+              <span class="is-hold"><i></i>On hold</span>
+              <span class="is-sold"><i></i>Sold</span>
+            </p>
+          </div>
+
+          <aside class="prop-card" data-prop-card aria-live="polite">
+            <p class="prop-card__empty" data-prop-card-empty>Point at a unit, or tap one, to see its details here.</p>
+            <div class="prop-card__body" data-prop-card-body hidden>
+              <div class="prop-card__top">
+                <strong class="prop-card__unit" data-pc-unit>12A</strong>
+                <span class="prop-card__status" data-pc-status>Available</span>
+              </div>
+              <dl class="prop-card__rows">
+                <div><dt>Configuration</dt><dd data-pc-bhk>—</dd></div>
+                <div><dt>Carpet area</dt><dd data-pc-area>—</dd></div>
+                <div><dt>Facing</dt><dd data-pc-facing>—</dd></div>
+                <div><dt>Balconies</dt><dd data-pc-balc>—</dd></div>
+                <div><dt>Price</dt><dd>On request</dd></div>
+              </dl>
+              <div class="prop-card__actions">
+                <a class="btn btn--primary btn--sm" data-pc-visit href="https://wa.me/919513578910" target="_blank" rel="noopener noreferrer">Book a site visit (demo) ↗</a>
+                <button class="btn btn--ghost btn--sm" type="button" data-pc-tour>Walk through this layout</button>
+              </div>
+              <p class="prop-card__note">In a live build this button opens the developer’s own WhatsApp with the unit attached. Here it opens Specter’s.</p>
+            </div>
+          </aside>
+        </div>
+      </div>
+
+      <!-- ---------- CTA ---------- -->
+      <div class="prop-cta">
+        <div class="prop-cta__body">
+          <p class="prop-cta__title">Launching a project, or selling one that’s hard to picture?</p>
+          <p class="prop-cta__copy">Send the drawings you have, even rough ones. We’ll tell you which of these fits the launch and what it takes to build.</p>
+        </div>
+        <div class="prop-cta__actions">
+          <a class="btn btn--primary btn--sm" data-prop-wa href="https://wa.me/919513578910" target="_blank" rel="noopener noreferrer">Talk to Specter on WhatsApp ↗</a>
+          <a class="btn btn--ghost btn--sm" href="#contact">Start a project</a>
+        </div>
+      </div>
+      <p class="prop-note">Units, areas, facings and layouts on this page are illustrative placeholders for the demo, not a real development.</p>
+    </div>
+  </section>
+
+  <div class="divider" data-divider aria-hidden="true"><span class="divider__glint"></span></div>
+
+  <!-- ============ 05 WORK ============ -->
+  <section class="section section--work" id="work" aria-labelledby="workTitle">
+    <div class="wrap">
+      <div class="work__head">
+        <div>
+          <p class="section__label scramble" data-scramble>— 05 WORK</p>
+          <h2 class="work__title" id="workTitle">Built. Deployed. Open them.</h2>
+          <p class="work__sub">Live websites open inside the page as the real thing; concepts are labelled as concepts.</p>
+        </div>
+      </div>
+
+      <!-- Work page entry: opens the full Work view (#/work) -->
+      <p class="work__all">
+        <a class="btn btn--ghost btn--sm" href="#/work" data-open-work>
+          See all work
+          <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </p>
+
+      <!-- A. live viewer -->
+      <div class="viewer" data-viewer>
+        <div class="viewer__top">
+          <div class="viewer__status">
+            <span class="viewer__live"><i aria-hidden="true"></i>Live</span>
+            <span class="viewer__name" data-viewer-name>Project One</span>
+            <span class="viewer__type mono-label" data-viewer-type>Website</span>
+          </div>
+          <div class="viewer__controls">
+            <div class="seg" role="group" aria-label="Preview size">
+              <button class="seg__btn is-on" type="button" data-mode="desktop" aria-pressed="true">Desktop</button>
+              <button class="seg__btn" type="button" data-mode="mobile" aria-pressed="false">Mobile</button>
+            </div>
+            <div class="seg" role="group" aria-label="Preview type">
+              <button class="seg__btn is-on" type="button" data-view="live" aria-pressed="true">Live</button>
+              <button class="seg__btn" type="button" data-view="snapshot" aria-pressed="false">Snapshot</button>
+            </div>
+            <a class="btn btn--ghost btn--sm" data-open-tab href="https://example.com" target="_blank" rel="noopener noreferrer">
+              Open in new tab
+              <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M6 3h7v7M13 3 4 12" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="viewer__stage" data-mode="desktop">
+          <div class="browser" data-browser>
+            <div class="browser__bar">
+              <span class="browser__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="browser__url" data-viewer-url>https://example.com</span>
+              <span class="browser__lock" aria-hidden="true">⌁</span>
+            </div>
+            <div class="browser__view">
+              <div class="viewer__idle" data-idle>
+                <img class="viewer__idle-logo" src="assets/img/specter-logo.png" alt="" width="64" height="64" decoding="async">
+                <p class="viewer__idle-kicker">Selected work</p>
+                <p class="viewer__idle-title">Pick a project to open it right here.</p>
+                <p class="viewer__idle-text">Real websites we built, running live inside this window. Choose one below.</p>
+                <div class="viewer__idle-chips" data-idle-chips></div>
+              </div>
+              <div class="viewer__shimmer" data-shimmer aria-hidden="true"></div>
+              <img class="viewer__shot" data-viewer-shot alt="Website snapshot" decoding="async" referrerpolicy="no-referrer">
+              <iframe data-viewer-frame title="Live project preview" loading="lazy" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-popups allow-forms"></iframe>
+              <div class="viewer__fallback" data-fallback hidden>
+                <p class="viewer__fallback-title">Live preview isn't available here, showing a snapshot.</p>
+                <p class="viewer__fallback-text">This site may block embedding, or the preview host does. Open it for the real thing.</p>
+                <a class="btn btn--primary btn--sm" data-fallback-link href="https://example.com" target="_blank" rel="noopener noreferrer">Open in new tab</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="carousel" data-carousel>
+          <button class="carousel__arrow carousel__arrow--prev" type="button" data-car-prev aria-label="Previous project">
+            <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
+          </button>
+          <div class="carousel__viewport" data-car-viewport tabindex="0" role="region" aria-label="Project carousel. Use arrow keys to browse.">
+            <div class="carousel__track" data-car-track></div>
+          </div>
+          <button class="carousel__arrow carousel__arrow--next" type="button" data-car-next aria-label="Next project">
+            <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
+          </button>
+          <p class="carousel__hint mono-label">Swipe to browse projects</p>
+        </div>
+
+        <div class="viewer__links">
+          <p class="mono-label">Live projects</p>
+          <div class="viewer__quick" data-viewer-quick></div>
+        </div>
+      </div>
+
+      <!-- B. beyond websites -->
+      <div class="beyond">
+        <div class="beyond__head">
+          <h3 class="beyond__title">Beyond websites</h3>
+          <p class="beyond__sub">Systems we have built, shipped or prototyped. Status is stated plainly.</p>
+        </div>
+        <div class="beyond__table" data-spotlight role="table" aria-label="Systems and their status">
+          <div class="beyond__row beyond__row--head" role="row">
+            <span role="columnheader">System</span>
+            <span role="columnheader">Status</span>
+            <span role="columnheader">What it does</span>
+          </div>
+
+          <div class="beyond__row" role="row" tabindex="0">
+            <span class="beyond__name" role="cell">WhatsApp booking bot</span>
+            <span role="cell"><span class="pill pill--deployed">Deployed</span></span>
+            <span class="beyond__desc" role="cell">Appointment booking, enquiries and FAQs for a dental clinic, on WhatsApp with a scheduling integration.</span>
+          </div>
+          <div class="beyond__row" role="row" tabindex="0">
+            <span class="beyond__name" role="cell">Reception inbox</span>
+            <span role="cell"><span class="pill pill--working">Working product</span></span>
+            <span class="beyond__desc" role="cell">The inbox behind the bot: every conversation logged and summarised by AI, staff reply from one screen.</span>
+          </div>
+          <div class="beyond__row" role="row" tabindex="0">
+            <span class="beyond__name" role="cell">NFC review cards</span>
+            <span role="cell"><span class="pill pill--delivered">Delivered</span></span>
+            <span class="beyond__desc" role="cell">Printed card batches for clinics and shops that open a rating flow and route happy customers to Google reviews.</span>
+          </div>
+          <div class="beyond__row" role="row" tabindex="0">
+            <span class="beyond__name" role="cell">Clinic AI / dental knowledge assistant</span>
+            <span role="cell"><span class="pill pill--prototype">Prototype</span></span>
+            <span class="beyond__desc" role="cell">Structured knowledge base, retrieval system, Python API and WhatsApp integration layer. Tested on synthetic data (fictional “NovaSmile Dental Care”).</span>
+          </div>
+          <div class="beyond__row" role="row" tabindex="0">
+            <span class="beyond__name" role="cell">Specter AI</span>
+            <span role="cell"><span class="pill pill--internal">Internal prototype</span></span>
+            <span class="beyond__desc" role="cell">Assistant research: conversational interfaces, voice-assistant concepts and AI-enabled workflows.</span>
+          </div>
+          <div class="beyond__row" role="row" tabindex="0">
+            <span class="beyond__name" role="cell">NFC loyalty system</span>
+            <span role="cell"><span class="pill pill--prototype">Prototype</span></span>
+            <span class="beyond__desc" role="cell">Tap-to-earn loyalty using an NFC reader and microcontroller, reusable across businesses.</span>
+          </div>
+          <div class="beyond__row" role="row" tabindex="0">
+            <span class="beyond__name" role="cell">Employee NFC profiles</span>
+            <span role="cell"><span class="pill pill--concept">Concept</span></span>
+            <span class="beyond__desc" role="cell">Staff profile pages with customer rating and feedback. A potential application, not a deployed product.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- C. RAG walkthrough -->
+      <div class="rag" id="rag">
+        <div class="rag__head">
+          <p class="mono-label rag__eyebrow">Inside Clinic AI · prototype</p>
+          <h3 class="rag__title">How an answer is made</h3>
+          <div class="rag__steps" data-rag-steps>
+            <span class="rag__step" data-step="1"><i>01</i>Business information</span>
+            <span class="rag__step" data-step="2"><i>02</i>Retrieval</span>
+            <span class="rag__step" data-step="3"><i>03</i>Answer generation</span>
+            <span class="rag__step" data-step="4"><i>04</i>Conversation</span>
+          </div>
+        </div>
+
+        <div class="rag__grid">
+          <div class="rag__left">
+            <div class="rag__query mono-label">
+              <span class="rag__prompt" aria-hidden="true">›</span>
+              <span data-rag-query aria-live="polite">Do you do root canal treatment? What does it cost and can I book?</span>
+            </div>
+            <div class="rag__graph" data-rag-graph aria-label="Illustrative knowledge graph with nine topics around an index" role="img">
+              <svg class="rag__links" viewBox="0 0 400 340" aria-hidden="true" data-rag-links></svg>
+              <span class="rag__hub" style="--a:-90deg" data-node="index">index</span>
+              <span class="rag__node" style="--a:-90deg" data-node="Root canal">Root canal</span>
+              <span class="rag__node" style="--a:-50deg" data-node="Fees &amp; payments">Fees &amp; payments</span>
+              <span class="rag__node" style="--a:-10deg" data-node="Appointments">Appointments</span>
+              <span class="rag__node" style="--a:30deg" data-node="Whitening">Whitening</span>
+              <span class="rag__node" style="--a:70deg" data-node="Opening hours">Opening hours</span>
+              <span class="rag__node" style="--a:110deg" data-node="Emergency care">Emergency care</span>
+              <span class="rag__node" style="--a:150deg" data-node="Insurance">Insurance</span>
+              <span class="rag__node" style="--a:190deg" data-node="Kids dentistry">Kids dentistry</span>
+              <span class="rag__node" style="--a:230deg" data-node="Aftercare">Aftercare</span>
+            </div>
+            <button class="btn btn--primary btn--sm rag__run" type="button" data-rag-run>Run a sample query</button>
+          </div>
+
+          <div class="rag__right">
+            <div class="rag__chat">
+              <div class="rag__bubble rag__bubble--user">
+                <p>Do you do root canal treatment? What does it cost and can I book?</p>
+                <span class="rag__time mono-label">simulated input</span>
+              </div>
+              <div class="rag__bubble rag__bubble--bot">
+                <p data-rag-answer>Press “Run a sample query” to watch the answer assemble from your knowledge base.</p>
+                <div class="rag__sources" data-rag-sources hidden>
+                  <span class="mono-label">Sources used:</span>
+                  <div class="chips">
+                    <span class="chip">Root canal</span>
+                    <span class="chip">Fees &amp; payments</span>
+                    <span class="chip">Appointments</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <p class="rag__note">Illustrative walkthrough, tested on NovaSmile Dental Care, a synthetic dataset, not a real clinic.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 06 CRM ============ -->
+  <section class="section section--crm" id="crm" aria-labelledby="crmTitle">
+    <div class="wrap">
+      <div class="crm-head">
+        <div>
+          <p class="section__label scramble" data-scramble>— 06 CRM</p>
+          <h2 class="crm-title" id="crmTitle">Software your team opens every morning.</h2>
+          <p class="crm-sub">A working preview modelled on Reception, the inbox behind the WhatsApp bot. Try it: reply, drag leads, tick tasks, test a rule.</p>
+        </div>
+        <div class="crm-head__meta">
+          <span class="demo-badge">Simulated demo</span>
+          <span class="crm-head__data mono-label">Demonstration data</span>
+        </div>
+      </div>
+
+      <div class="crm-window" data-crm-window>
+        <div class="crm-window__bar">
+          <span class="crm-window__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="crm-window__title">Specter CRM · Demonstration data · Simulated demo</span>
+          <span class="crm-window__live mono-label">local only</span>
+        </div>
+
+        <div class="crm-tabs" role="tablist" aria-label="CRM views">
+          <button class="crm-tab is-active" id="crmTabInbox" type="button" role="tab" aria-selected="true" aria-controls="crmPanelInbox" tabindex="0" data-tab="inbox">Inbox</button>
+          <button class="crm-tab" id="crmTabPipeline" type="button" role="tab" aria-selected="false" aria-controls="crmPanelPipeline" tabindex="-1" data-tab="pipeline">Pipeline</button>
+          <button class="crm-tab" id="crmTabTasks" type="button" role="tab" aria-selected="false" aria-controls="crmPanelTasks" tabindex="-1" data-tab="tasks">Tasks</button>
+          <button class="crm-tab" id="crmTabAutomations" type="button" role="tab" aria-selected="false" aria-controls="crmPanelAutomations" tabindex="-1" data-tab="automations">Automations</button>
+          <span class="crm-tabs__ink" aria-hidden="true"></span>
+        </div>
+
+        <!-- INBOX -->
+        <div class="crm-panel is-active" id="crmPanelInbox" role="tabpanel" aria-labelledby="crmTabInbox" tabindex="0">
+          <div class="inbox">
+            <div class="inbox__list" role="list" aria-label="Conversations">
+              <div class="inbox__search" aria-hidden="true">
+                <span>⌕</span><span class="mono-label">Search conversations</span>
+              </div>
+              <button class="conv is-active" type="button" role="listitem" data-conv="meera" aria-current="true">
+                <span class="conv__avatar" aria-hidden="true">MN</span>
+                <span class="conv__body">
+                  <span class="conv__top"><strong>Meera Nair</strong><span>09:41</span></span>
+                  <span class="conv__ai">AI: asks about appointment reminders</span>
+                  <span class="conv__snippet">Can you send reminders before appointments?</span>
+                </span>
+              </button>
+              <button class="conv" type="button" role="listitem" data-conv="anita">
+                <span class="conv__avatar" aria-hidden="true">AP</span>
+                <span class="conv__body">
+                  <span class="conv__top"><strong>Amita P</strong><span>09:12</span></span>
+                  <span class="conv__ai">AI: wants NFC review cards</span>
+                  <span class="conv__snippet">Do the cards work for our salon reviews?</span>
+                </span>
+              </button>
+              <button class="conv" type="button" role="listitem" data-conv="dev">
+                <span class="conv__avatar" aria-hidden="true">DP</span>
+                <span class="conv__body">
+                  <span class="conv__top"><strong>Dev Patel</strong><span>Yesterday</span></span>
+                  <span class="conv__ai">AI: reviewing proposal, asked for pricing</span>
+                  <span class="conv__snippet">Can you resend the proposal summary?</span>
+                </span>
+              </button>
+              <button class="conv" type="button" role="listitem" data-conv="isha">
+                <span class="conv__avatar" aria-hidden="true">IM</span>
+                <span class="conv__body">
+                  <span class="conv__top"><strong>Isha Menon</strong><span>Mon</span></span>
+                  <span class="conv__ai">AI: qualified, wants a walkthrough</span>
+                  <span class="conv__snippet">We have a demo booked for Thursday.</span>
+                </span>
+              </button>
+            </div>
+
+            <div class="inbox__thread">
+              <div class="thread__head">
+                <div class="thread__who">
+                  <span class="conv__avatar" aria-hidden="true" data-thread-initials>MN</span>
+                  <div>
+                    <strong data-thread-name>Meera Nair</strong>
+                    <span data-thread-business>Lotus Dental Studio</span>
+                  </div>
+                </div>
+                <button class="btn btn--ghost btn--sm" type="button" data-open-customer>Open customer</button>
+              </div>
+
+              <div class="thread__log" data-thread-log role="log" aria-live="polite" aria-label="Conversation">
+                <div class="thread__day mono-label">Today</div>
+                <div class="bubble bubble--in">
+                  <p>Hi, we keep forgetting to remind patients about appointments. Can your system do that?</p>
+                  <span class="bubble__meta">Meera · 09:38</span>
+                </div>
+                <div class="bubble bubble--ai">
+                  <p><span class="bubble__tag">AI summary</span> Wants automated appointment reminders; currently doing it by hand.</p>
+                </div>
+                <div class="bubble bubble--out">
+                  <p>Yes. Reminders can go out on WhatsApp 24 hours before, with a reschedule option.</p>
+                  <span class="bubble__meta">You · 09:40</span>
+                </div>
+                <div class="bubble bubble--in">
+                  <p>That would save so much time. Can you send reminders before appointments?</p>
+                  <span class="bubble__meta">Meera · 09:41</span>
+                </div>
+              </div>
+
+              <form class="thread__composer" data-thread-form>
+                <input type="text" class="thread__input" data-thread-input placeholder="Reply as the reception team…" aria-label="Reply to conversation" maxlength="220" autocomplete="off">
+                <button class="thread__send" type="submit" aria-label="Send reply">Send</button>
+              </form>
+              <p class="thread__hint mono-label">Replies stay in this browser · nothing is sent</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- PIPELINE -->
+        <div class="crm-panel" id="crmPanelPipeline" role="tabpanel" aria-labelledby="crmTabPipeline" tabindex="0" hidden>
+          <div class="pipe__head">
+            <div class="pipe__totals" aria-live="polite">
+              <span>Open pipeline <b data-total-open>₹0k</b></span>
+              <span class="pipe__sep" aria-hidden="true">·</span>
+              <span>Won <b data-total-won>₹0k</b></span>
+            </div>
+            <p class="pipe__hint mono-label">Drag a card by its handle, or focus it and press ← →</p>
+          </div>
+          <div class="pipe" data-pipe>
+            <section class="pipe__col" data-stage="New" aria-label="New leads">
+              <header><span>New</span><b data-count="New">0</b></header>
+              <div class="pipe__cards" data-drop="New"></div>
+            </section>
+            <section class="pipe__col" data-stage="Contacted" aria-label="Contacted leads">
+              <header><span>Contacted</span><b data-count="Contacted">0</b></header>
+              <div class="pipe__cards" data-drop="Contacted"></div>
+            </section>
+            <section class="pipe__col" data-stage="Qualified" aria-label="Qualified leads">
+              <header><span>Qualified</span><b data-count="Qualified">0</b></header>
+              <div class="pipe__cards" data-drop="Qualified"></div>
+            </section>
+            <section class="pipe__col" data-stage="Proposal" aria-label="Proposal leads">
+              <header><span>Proposal</span><b data-count="Proposal">0</b></header>
+              <div class="pipe__cards" data-drop="Proposal"></div>
+            </section>
+            <section class="pipe__col" data-stage="Won" aria-label="Won leads">
+              <header><span>Won</span><b data-count="Won">0</b></header>
+              <div class="pipe__cards" data-drop="Won"></div>
+            </section>
+          </div>
+        </div>
+
+        <!-- TASKS -->
+        <div class="crm-panel" id="crmPanelTasks" role="tabpanel" aria-labelledby="crmTabTasks" tabindex="0" hidden>
+          <div class="tasks">
+            <div class="tasks__progress">
+              <div class="ring" data-ring>
+                <svg viewBox="0 0 120 120" role="img" aria-label="Task completion">
+                  <circle class="ring__track" cx="60" cy="60" r="52"></circle>
+                  <circle class="ring__value" cx="60" cy="60" r="52" data-ring-value></circle>
+                </svg>
+                <div class="ring__label"><b data-ring-pct>0%</b><span class="mono-label">done</span></div>
+              </div>
+              <p class="tasks__count"><b data-task-done>0</b> of <b data-task-total>6</b> tasks<br><span class="mono-label">Today · reception</span></p>
+            </div>
+            <ul class="tasks__list" data-task-list>
+              <li><label class="task"><input type="checkbox" data-task><span class="task__box" aria-hidden="true"></span><span class="task__text">Reply to Meera about reminders</span><span class="task__tag">Inbox</span></label></li>
+              <li><label class="task"><input type="checkbox" data-task><span class="task__box" aria-hidden="true"></span><span class="task__text">Send NFC samples to Greenleaf Salon</span><span class="task__tag">NFC</span></label></li>
+              <li><label class="task"><input type="checkbox" data-task><span class="task__box" aria-hidden="true"></span><span class="task__text">Review Patel Physio proposal feedback</span><span class="task__tag">Pipeline</span></label></li>
+              <li><label class="task"><input type="checkbox" data-task checked><span class="task__box" aria-hidden="true"></span><span class="task__text">Update Brightside workshop agenda</span><span class="task__tag">Prep</span></label></li>
+              <li><label class="task"><input type="checkbox" data-task><span class="task__box" aria-hidden="true"></span><span class="task__text">Log Joel Dsouza kick-off notes</span><span class="task__tag">Won</span></label></li>
+              <li><label class="task"><input type="checkbox" data-task><span class="task__box" aria-hidden="true"></span><span class="task__text">Check overnight WhatsApp handovers</span><span class="task__tag">Inbox</span></label></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- AUTOMATIONS -->
+        <div class="crm-panel" id="crmPanelAutomations" role="tabpanel" aria-labelledby="crmTabAutomations" tabindex="0" hidden>
+          <div class="autos">
+            <div class="autos__list">
+              <article class="auto" data-rule="1">
+                <header class="auto__head">
+                  <div><p class="auto__name">Instant reply to new enquiries</p><p class="auto__sub mono-label">New WhatsApp message → Match to FAQ → No exception → Send answer from knowledge base</p></div>
+                  <button class="switch" type="button" role="switch" aria-checked="true" aria-label="Enable instant reply rule"><span></span></button>
+                </header>
+                <div class="auto__flow" aria-hidden="true">
+                  <span class="auto__node">Trigger</span><i>→</i><span class="auto__node">Rule</span><i>→</i><span class="auto__node">Exception</span><i>→</i><span class="auto__node">Action</span>
+                </div>
+                <div class="auto__foot">
+                  <button class="btn btn--ghost btn--sm" type="button" data-test-rule>Test automation</button>
+                  <span class="auto__status mono-label" data-auto-status>Idle</span>
+                </div>
+              </article>
+
+              <article class="auto" data-rule="2">
+                <header class="auto__head">
+                  <div><p class="auto__name">Book appointment from chat</p><p class="auto__sub mono-label">Booking intent detected → Check free slot → No exception → Confirm and add to calendar</p></div>
+                  <button class="switch" type="button" role="switch" aria-checked="true" aria-label="Enable booking rule"><span></span></button>
+                </header>
+                <div class="auto__flow" aria-hidden="true">
+                  <span class="auto__node">Trigger</span><i>→</i><span class="auto__node">Rule</span><i>→</i><span class="auto__node">Exception</span><i>→</i><span class="auto__node">Action</span>
+                </div>
+                <div class="auto__foot">
+                  <button class="btn btn--ghost btn--sm" type="button" data-test-rule>Test automation</button>
+                  <span class="auto__status mono-label" data-auto-status>Idle</span>
+                </div>
+              </article>
+
+              <article class="auto" data-rule="3">
+                <header class="auto__head">
+                  <div><p class="auto__name">Escalate complaints</p><p class="auto__sub mono-label">Message received → Check wording and sentiment → Exception: Refund / complaint wording found → Routed to a human on reception</p></div>
+                  <button class="switch" type="button" role="switch" aria-checked="true" aria-label="Enable complaint escalation rule"><span></span></button>
+                </header>
+                <div class="auto__flow" aria-hidden="true">
+                  <span class="auto__node">Trigger</span><i>→</i><span class="auto__node">Rule</span><i>→</i><span class="auto__node is-warn">Exception</span><i>→</i><span class="auto__node">Action</span>
+                </div>
+                <div class="auto__foot">
+                  <button class="btn btn--ghost btn--sm" type="button" data-test-rule>Test automation</button>
+                  <span class="auto__status mono-label" data-auto-status>Idle</span>
+                </div>
+              </article>
+            </div>
+
+            <div class="auto-log">
+              <div class="auto-log__head"><p class="mono-label">Run log</p><span class="trace__badge">Demonstration data</span></div>
+              <div class="auto-log__body" data-auto-log aria-live="polite">
+                <div class="t-dim">Run a rule to see its path.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <p class="crm-window__foot">All people and businesses are fictional; changes reset on reload. <a href="#contact">Ask for a walkthrough of the real application</a>. A production build connects to real channels and is scoped to the client's process.</p>
+      </div>
+    </div>
+
+    <!-- slide-over -->
+    <div class="slideover" data-slideover hidden>
+      <div class="slideover__scrim" data-slideover-close></div>
+      <div class="slideover__panel" role="dialog" aria-modal="true" aria-labelledby="slideoverName" tabindex="-1">
+        <button class="slideover__close" type="button" data-slideover-close aria-label="Close customer profile">✕</button>
+        <p class="mono-label slideover__eyebrow">Customer</p>
+        <h3 class="slideover__name" id="slideoverName" data-cust-name>Meera Nair</h3>
+        <p class="slideover__biz" data-cust-biz>Lotus Dental Studio</p>
+
+        <div class="slideover__grid">
+          <div><span class="mono-label">Value</span><b data-cust-value>₹45k</b></div>
+          <div><span class="mono-label">Stage</span><b data-cust-stage>New</b></div>
+        </div>
+
+        <div class="slideover__tags" data-cust-tags></div>
+
+        <div class="slideover__block">
+          <span class="mono-label">Next action</span>
+          <p data-cust-next>Send a short reminder-flow outline.</p>
+        </div>
+
+        <div class="slideover__block">
+          <span class="mono-label">History</span>
+          <ul class="slideover__history" data-cust-history>
+            <li>WhatsApp enquiry received</li>
+            <li>AI summary logged to the record</li>
+          </ul>
+        </div>
+
+        <button class="btn btn--primary btn--wide" type="button" data-log-followup>Log follow-up</button>
+        <p class="slideover__note mono-label">Demo record · resets on reload</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider" data-divider aria-hidden="true"><span class="divider__glint"></span></div>
+
+  <!-- ============ 07 NFC ============ -->
+  <section class="section section--nfc" id="nfc" aria-labelledby="nfcTitle">
+    <div class="nfc__glow" aria-hidden="true"><i></i><i></i></div>
+    <div class="wrap">
+      <div class="nfc-head">
+        <div>
+          <p class="section__label scramble" data-scramble>— 07 NFC</p>
+          <h2 class="nfc-title" id="nfcTitle">One tap.<br><span class="nfc-title__alt">Then everything.</span></h2>
+          <p class="nfc-sub">Choose what the card should do, then tap it against the phone.</p>
+        </div>
+        <div class="nfc-head__meta">
+          <span class="demo-badge">Simulated demo</span>
+          <span class="mono-label">Fictional business · Northwind Café</span>
+        </div>
+      </div>
+
+      <div class="nfc-grid">
+        <!-- configurator: card on the left, one phone mock on the right -->
+        <div class="cfg">
+          <div class="cfg__stage" data-cfg-stage>
+            <div class="cfg__card-wrap" data-cfg-wrap>
+              <!-- soft elliptical shadow under the card: it grows and sharpens as the card presses in -->
+              <span class="cfg__shadow" data-cfg-shadow aria-hidden="true"></span>
+              <div class="nfc-card" data-nfc-card data-finish="obsidian" data-purpose="card" role="button" tabindex="0" aria-label="NFC card preview. Press Enter to simulate a tap, or drag it onto the phone.">
+                <span class="nfc-card__sheen" data-sheen aria-hidden="true"></span>
+                <span class="nfc-card__nfc" data-nfc-icon aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+                    <path d="M6 8.6a8 8 0 0 1 0 6.8"/><path d="M9.6 6.4a12 12 0 0 1 0 11.2"/><path d="M13.2 4.2a16 16 0 0 1 0 15.6"/>
+                  </svg>
+                </span>
+
+                <!-- 1. business card -->
+                <div class="nfc-face face--card">
+                  <span class="bc__rule" aria-hidden="true"></span>
+                  <span class="bc__mono" aria-hidden="true">AM</span>
+                  <span class="bc__name">Aarav<br>Mehta</span>
+                  <span class="bc__role">Founder · Northwind Café</span>
+                  <span class="bc__meta">
+                    <span>+91 98451 51666</span>
+                    <span>hello@northwindcafe.example</span>
+                    <span>Indiranagar, Bengaluru</span>
+                  </span>
+                  <span class="bc__back" aria-hidden="true">
+                    <span class="bc__qr">
+                      <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+                    </span>
+                    <span class="bc__backtext">Tap or scan to save contact</span>
+                  </span>
+                </div>
+
+                <!-- 2. google reviews -->
+                <div class="nfc-face face--reviews">
+                  <span class="rv-face__edge" aria-hidden="true"></span>
+                  <svg class="rv-face__g" viewBox="0 0 24 24" aria-hidden="true">
+                    <path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5a5.6 5.6 0 0 1-2.4 3.6v3h3.9c2.3-2.1 3.5-5.2 3.5-8.8Z"/>
+                    <path fill="#34A853" d="M12 24c3.2 0 5.9-1.1 7.9-2.9l-3.9-3c-1.1.7-2.4 1.2-4 1.2-3.1 0-5.7-2.1-6.7-4.9H1.3v3.1A12 12 0 0 0 12 24Z"/>
+                    <path fill="#FBBC05" d="M5.3 14.4a7.2 7.2 0 0 1 0-4.6V6.7H1.3a12 12 0 0 0 0 10.8l4-3.1Z"/>
+                    <path fill="#EA4335" d="M12 4.8c1.8 0 3.4.6 4.6 1.8l3.4-3.4A12 12 0 0 0 1.3 6.7l4 3.1C6.3 6.9 8.9 4.8 12 4.8Z"/>
+                  </svg>
+                  <span class="rv-face__stars" aria-hidden="true">
+                    <i>★</i><i>★</i><i>★</i><i>★</i><i>★</i>
+                  </span>
+                  <span class="rv-face__line">Loved your visit?<br>Tap to review us</span>
+                  <span class="rv-face__biz">Northwind Café</span>
+                  <span class="rv-face__pill">Review us on Google</span>
+                </div>
+
+                <!-- 3. digital menu -->
+                <div class="nfc-face face--menu">
+                  <span class="mn-face__cup" aria-hidden="true">
+                    <i class="mn-face__steam"></i>
+                    <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round">
+                      <path d="M5 9h11v6a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4V9Z"/>
+                      <path d="M16 10h2.2a2.3 2.3 0 0 1 0 4.6H16"/>
+                      <path d="M8 5.6c0-1 .9-1.2.9-2.2M11.4 5.6c0-1 .9-1.2.9-2.2"/>
+                    </svg>
+                  </span>
+                  <span class="mn-face__title">Menu</span>
+                  <span class="mn-face__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <span class="mn-face__leader">Coffee · Brunch · Bakes</span>
+                  <span class="mn-face__note">Tap to see today's menu</span>
+                </div>
+
+                <!-- 4. loyalty -->
+                <div class="nfc-face face--loyalty">
+                  <span class="ly-face__band" aria-hidden="true"></span>
+                  <span class="ly-face__title">Collect 8 · Free coffee</span>
+                  <span class="ly-face__stamps" data-card-stamps aria-hidden="true">
+                    <i class="is-on">✓</i><i class="is-on">✓</i><i class="is-on">✓</i>
+                    <i></i><i></i><i></i><i></i><i></i>
+                  </span>
+                  <span class="ly-face__note">Northwind Café · Loyalty</span>
+                </div>
+
+                <!-- 5. staff profile -->
+                <div class="nfc-face face--staff">
+                  <span class="st-face__slot" aria-hidden="true"></span>
+                  <span class="st-face__avatar" aria-hidden="true">MR</span>
+                  <span class="st-face__name">Meera R.</span>
+                  <span class="st-face__role">Barista · Northwind Café</span>
+                  <span class="st-face__strip" aria-hidden="true">★★★★★</span>
+                  <span class="st-face__rate">Rate me</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- the card's soft contact shadow, at stage level so it can slide onto the phone -->
+            <span class="cfg__contact" data-cfg-contact aria-hidden="true"></span>
+
+            <!-- expanding NFC rings fired from the contact point, clipped to the phone rect -->
+            <div class="cfg__ringLayer" data-cfg-rings aria-hidden="true"><i></i><i></i><i></i></div>
+            <div class="cfg__burst" data-cfg-burst aria-hidden="true"></div>
+
+            <!-- one phone mock: idle, tap, then the result view -->
+            <div class="cfg__phone" data-cfg-phone>
+              <span class="cfg__antenna" data-cfg-antenna aria-hidden="true"></span>
+              <div class="cfg__phone-screen">
+                <div class="ph__status" aria-hidden="true"><span>9:41</span><span>▮▮▮</span></div>
+
+                <div class="ph__idle" data-ph-idle>
+                  <span class="ph__idle-icon" aria-hidden="true">◍</span>
+                  <p>Pick a purpose, then tap.</p>
+                </div>
+
+                <div class="ph__sheet" data-ph-sheet hidden>
+                  <div class="ph__sheet-top" aria-hidden="true"><i></i></div>
+                  <p class="ph__browser mono-label">Open in Safari</p>
+                  <p class="ph__title" data-ph-title>Business card</p>
+                  <div class="ph__body" data-ph-body></div>
+                  <p class="ph__note mono-label">Demonstration data · simulated</p>
+                </div>
+
+                <div class="ph__flash" data-ph-flash aria-hidden="true"></div>
+              </div>
+              <span class="cfg__phone-notch" aria-hidden="true"></span>
+            </div>
+          </div>
+
+          <div class="cfg__controls">
+            <div class="cfg__group">
+              <p class="mono-label" id="cfgPurposeLabel">What should it do?</p>
+              <div class="chips cfg__chips" role="group" aria-label="Card purpose">
+                <button class="chip is-on" type="button" data-purpose="card" aria-pressed="true">Business card</button>
+                <button class="chip" type="button" data-purpose="reviews" aria-pressed="false">Google reviews</button>
+                <button class="chip" type="button" data-purpose="menu" aria-pressed="false">Digital menu</button>
+                <button class="chip" type="button" data-purpose="loyalty" aria-pressed="false">Loyalty</button>
+                <button class="chip" type="button" data-purpose="staff" aria-pressed="false">Staff profile</button>
+              </div>
+            </div>
+
+            <div class="cfg__group">
+              <p class="mono-label">Finish</p>
+              <div class="chips cfg__chips" role="group" aria-label="Card finish">
+                <button class="chip is-on" type="button" data-finish="obsidian" aria-pressed="true">Obsidian</button>
+                <button class="chip" type="button" data-finish="brushed" aria-pressed="false">Brushed metal</button>
+                <button class="chip" type="button" data-finish="midnight" aria-pressed="false">Midnight</button>
+                <button class="chip" type="button" data-finish="ivory" aria-pressed="false">Ivory</button>
+                <button class="chip" type="button" data-finish="acrylic" aria-pressed="false">Acrylic</button>
+              </div>
+            </div>
+
+            <button class="btn btn--primary cfg__tap" type="button" data-nfc-tap>
+              <span aria-hidden="true">◎</span> Simulate NFC tap
+            </button>
+
+            <p class="cfg__hint mono-label">Or drag the card onto the phone, or press Enter on it.</p>
+            <p class="cfg__live sr-only" data-nfc-live aria-live="polite"></p>
+          </div>
+        </div>
+
+        <!-- interaction demos: one panel, swaps with the card purpose -->
+        <div class="tapout" data-tapout>
+          <div class="tapout__head">
+            <p class="mono-label">Try the screen the tap opens</p>
+            <span class="tapout__badge">Demonstration data</span>
+          </div>
+
+          <div class="tapout__screen">
+            <!-- 1 business card -->
+            <div class="tapout__view" data-view="card">
+              <div class="pj">
+                <span class="pj__mono" aria-hidden="true">AM</span>
+                <p class="pj__eyebrow mono-label">Digital business card</p>
+                <h3 class="pj__name">Aarav Mehta</h3>
+                <p class="pj__role">Founder · Northwind Café</p>
+                <div class="pj__rows">
+                  <span>+91 98451 51666</span>
+                  <span>hello@northwindcafe.example</span>
+                  <span>Indiranagar, Bengaluru</span>
+                </div>
+                <div class="pj__actions">
+                  <button class="btn btn--primary btn--sm" type="button" data-vcard>Save contact</button>
+                  <a class="btn btn--ghost btn--sm" href="tel:+919845151666">Call</a>
+                  <button class="btn btn--ghost btn--sm" type="button" data-sim-wa>WhatsApp</button>
+                </div>
+                <p class="tapout__note mono-label">Demo .vcf · fictional contact</p>
+              </div>
+            </div>
+
+            <!-- 2 reviews -->
+            <div class="tapout__view" data-view="reviews">
+              <div class="rv">
+                <p class="rv__eyebrow mono-label">Northwind Café · Google</p>
+                <div class="rv__stars" data-rv-stars role="group" aria-label="Rate your visit">
+                  <button type="button" data-star="1" aria-label="1 star">★</button>
+                  <button type="button" data-star="2" aria-label="2 stars">★</button>
+                  <button type="button" data-star="3" aria-label="3 stars">★</button>
+                  <button type="button" data-star="4" aria-label="4 stars">★</button>
+                  <button type="button" data-star="5" aria-label="5 stars">★</button>
+                </div>
+                <p class="rv__hint" data-rv-hint>Tap a star to rate your visit.</p>
+
+                <div class="rv__positive" data-rv-positive hidden>
+                  <p class="rv__big">Thanks — that means a lot.</p>
+                  <button class="btn btn--primary btn--sm btn--wide" type="button" data-google-post>Post on Google</button>
+                  <p class="tapout__note mono-label">Demo button · opens nothing</p>
+                </div>
+
+                <div class="rv__private" data-rv-private hidden>
+                  <p class="rv__big">Sorry it wasn't great.</p>
+                  <label class="field__label" for="rvFeedback">What went wrong?</label>
+                  <textarea class="field__area" id="rvFeedback" rows="3" maxlength="240" placeholder="Tell us privately, it stays with the team."></textarea>
+                  <button class="btn btn--ghost btn--sm btn--wide" type="button" data-rv-send>Send private feedback</button>
+                  <p class="tapout__note mono-label" data-rv-sent hidden>Saved in this demo only. Nothing was sent.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- 3 menu -->
+            <div class="tapout__view" data-view="menu">
+              <div class="mn">
+                <p class="mn__eyebrow mono-label">Northwind Café · Menu</p>
+                <div class="mn__tabs" role="tablist" aria-label="Menu sections">
+                  <button class="mn__tab is-on" type="button" role="tab" aria-selected="true" aria-controls="mnCoffee" id="mnTabCoffee" data-menu-tab="coffee">Coffee</button>
+                  <button class="mn__tab" type="button" role="tab" aria-selected="false" aria-controls="mnBrunch" id="mnTabBrunch" data-menu-tab="brunch" tabindex="-1">Brunch</button>
+                  <button class="mn__tab" type="button" role="tab" aria-selected="false" aria-controls="mnBakes" id="mnTabBakes" data-menu-tab="bakes" tabindex="-1">Bakes</button>
+                </div>
+                <ul class="mn__list is-on" id="mnCoffee" role="tabpanel" aria-labelledby="mnTabCoffee" data-menu-panel="coffee">
+                  <li><span>Filter coffee</span><b>₹120</b></li>
+                  <li><span>Cappuccino</span><b>₹180</b></li>
+                  <li><span>Cold brew</span><b>₹210</b></li>
+                  <li><span>Masala chai</span><b>₹90</b></li>
+                </ul>
+                <ul class="mn__list" id="mnBrunch" role="tabpanel" aria-labelledby="mnTabBrunch" data-menu-panel="brunch" hidden>
+                  <li><span>Masala omelette toast</span><b>₹260</b></li>
+                  <li><span>Avocado on sourdough</span><b>₹340</b></li>
+                  <li><span>Poha bowl</span><b>₹160</b></li>
+                  <li><span>Weekend thali</span><b>₹380</b></li>
+                </ul>
+                <ul class="mn__list" id="mnBakes" role="tabpanel" aria-labelledby="mnTabBakes" data-menu-panel="bakes" hidden>
+                  <li><span>Butter croissant</span><b>₹150</b></li>
+                  <li><span>Cardamom bun</span><b>₹170</b></li>
+                  <li><span>Chocolate brownie</span><b>₹190</b></li>
+                  <li><span>Basque cheesecake</span><b>₹280</b></li>
+                </ul>
+                <p class="tapout__note mono-label">Fictional menu and prices</p>
+              </div>
+            </div>
+
+            <!-- 4 loyalty -->
+            <div class="tapout__view" data-view="loyalty">
+              <div class="ly">
+                <p class="ly__eyebrow mono-label">Northwind Café · Loyalty</p>
+                <p class="ly__title">Collect 8 stamps for a free coffee</p>
+                <div class="ly__card" data-loyalty-card aria-label="Stamp card, 0 of 8 collected"></div>
+                <p class="ly__count"><b data-stamp-count>0</b> / 8 collected</p>
+                <button class="btn btn--primary btn--sm btn--wide" type="button" data-stamp>Simulate a visit</button>
+                <div class="ly__reward" data-loyalty-reward hidden>
+                  <span aria-hidden="true">✦</span> Reward unlocked: one free coffee
+                </div>
+              </div>
+            </div>
+
+            <!-- 5 staff -->
+            <div class="tapout__view" data-view="staff">
+              <div class="st">
+                <span class="st__avatar" aria-hidden="true">MR</span>
+                <p class="st__eyebrow mono-label">Northwind Café · Staff</p>
+                <h3 class="st__name">Meera R.</h3>
+                <p class="st__role">Barista · 4.8 rating (fictional)</p>
+                <div class="st__rate" data-staff-rate role="group" aria-label="Rate Meera">
+                  <button type="button" data-srate="1" aria-label="1 star">★</button>
+                  <button type="button" data-srate="2" aria-label="2 stars">★</button>
+                  <button type="button" data-srate="3" aria-label="3 stars">★</button>
+                  <button type="button" data-srate="4" aria-label="4 stars">★</button>
+                  <button type="button" data-srate="5" aria-label="5 stars">★</button>
+                </div>
+                <label class="field__label" for="staffFeedback">Leave a note</label>
+                <textarea class="field__area" id="staffFeedback" rows="2" maxlength="180" placeholder="Say something kind."></textarea>
+                <button class="btn btn--ghost btn--sm btn--wide" type="button" data-srate-send>Send feedback</button>
+                <p class="tapout__note mono-label" data-srate-sent hidden>Saved in this demo only.</p>
+              </div>
+            </div>
+          </div>
+          <p class="tapout__caption">A website cannot read a physical card, so the button stands in for the tap. On a real card the phone's own NFC reader opens the link. No app needed.</p>
+        </div>
+      </div>
+
+      <!-- price-free call to action -->
+      <div class="nfc-cta">
+        <div class="nfc-cta__body">
+          <h3 class="nfc-cta__title">Want cards like these for your business?</h3>
+          <p class="nfc-cta__sub">Tell us the purpose and quantity and we will send you a quote.</p>
+          <ul class="nfc-cta__chips" aria-label="What is included">
+            <li>Any single purpose</li>
+            <li>Link updates included</li>
+            <li>Tested on Android and iPhone</li>
+          </ul>
+        </div>
+        <a class="btn btn--primary nfc-cta__btn" href="#contact">Get your NFC card →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 08 METHOD ============ -->
+  <section class="section section--method" id="method" aria-labelledby="methodTitle">
+    <div class="method__intro wrap">
+      <p class="section__label scramble" data-scramble>— 08 METHOD</p>
+      <h2 class="method-title" id="methodTitle">We build systems, not features.</h2>
+      <p class="method-sub">Automation fails when it is bolted onto a process nobody looked at, so the work starts with the process and builds the smallest system that removes the work.</p>
+    </div>
+
+    <div class="method__pin" data-method-pin>
+      <div class="method__sticky">
+        <div class="method__bg" aria-hidden="true"></div>
+        <div class="wrap method__inner">
+          <div class="method__left">
+            <p class="mono-label method__eyebrow">— How the work happens</p>
+            <div class="method__nums" aria-hidden="true">
+              <span class="method__num is-active" data-mnum="0">01</span>
+              <span class="method__num" data-mnum="1">02</span>
+              <span class="method__num" data-mnum="2">03</span>
+              <span class="method__num" data-mnum="3">04</span>
+              <span class="method__num" data-mnum="4">05</span>
+            </div>
+            <div class="method__steps">
+              <article class="mstep is-active" data-mstep="0">
+                <p class="mstep__tag mono-label">Step 01 · Problem</p>
+                <h3 class="mstep__title">Problem</h3>
+                <p class="mstep__text">You tell us what is slow, repetitive or missing. Not which product you think you need.</p>
+              </article>
+              <article class="mstep" data-mstep="1">
+                <p class="mstep__tag mono-label">Step 02 · Understand</p>
+                <h3 class="mstep__title">Understand</h3>
+                <p class="mstep__text">We trace how the work happens today: who touches it, where it stalls, what never needed a person.</p>
+              </article>
+              <article class="mstep" data-mstep="2">
+                <p class="mstep__tag mono-label">Step 03 · Design</p>
+                <h3 class="mstep__title">Design</h3>
+                <p class="mstep__text">We specify the simplest system that fixes it, and how it fails safely when something unexpected arrives.</p>
+              </article>
+              <article class="mstep" data-mstep="3">
+                <p class="mstep__tag mono-label">Step 04 · Build</p>
+                <h3 class="mstep__title">Build</h3>
+                <p class="mstep__text">We make it and show you as it takes shape, connected to the tools you already use.</p>
+              </article>
+              <article class="mstep" data-mstep="4">
+                <p class="mstep__tag mono-label">Step 05 · Deploy</p>
+                <h3 class="mstep__title">Deploy</h3>
+                <p class="mstep__text">It goes live, and we stay around for the improvements, maintenance and changes that follow.</p>
+              </article>
+            </div>
+          </div>
+
+          <div class="method__right">
+            <div class="method__canvas-wrap">
+              <canvas id="methodCanvas" aria-hidden="true"></canvas>
+              <span class="method__canvas-label mono-label">Process → System</span>
+              <span class="method__canvas-tag mono-label">Illustration</span>
+              <div class="method__readout mono-label">
+                <span data-method-phase>tangled workflow</span>
+                <span class="method__readout-bar"><i data-method-progress></i></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="wrap method__railwrap">
+          <div class="method__rail" role="tablist" aria-label="Method steps">
+            <button class="mnode is-active" type="button" role="tab" aria-selected="true" aria-controls="methodTitle" data-mnode="0">
+              <span class="mnode__cube" aria-hidden="true"><i class="mnode__face mnode__face--f"></i><i class="mnode__face mnode__face--r"></i><i class="mnode__face mnode__face--t"></i></span>
+              <span class="mnode__label">Problem</span>
+            </button>
+            <button class="mnode" type="button" role="tab" aria-selected="false" aria-controls="methodTitle" data-mnode="1" tabindex="-1">
+              <span class="mnode__cube" aria-hidden="true"><i class="mnode__face mnode__face--f"></i><i class="mnode__face mnode__face--r"></i><i class="mnode__face mnode__face--t"></i></span>
+              <span class="mnode__label">Understand</span>
+            </button>
+            <button class="mnode" type="button" role="tab" aria-selected="false" aria-controls="methodTitle" data-mnode="2" tabindex="-1">
+              <span class="mnode__cube" aria-hidden="true"><i class="mnode__face mnode__face--f"></i><i class="mnode__face mnode__face--r"></i><i class="mnode__face mnode__face--t"></i></span>
+              <span class="mnode__label">Design</span>
+            </button>
+            <button class="mnode" type="button" role="tab" aria-selected="false" aria-controls="methodTitle" data-mnode="3" tabindex="-1">
+              <span class="mnode__cube" aria-hidden="true"><i class="mnode__face mnode__face--f"></i><i class="mnode__face mnode__face--r"></i><i class="mnode__face mnode__face--t"></i></span>
+              <span class="mnode__label">Build</span>
+            </button>
+            <button class="mnode" type="button" role="tab" aria-selected="false" aria-controls="methodTitle" data-mnode="4" tabindex="-1">
+              <span class="mnode__cube" aria-hidden="true"><i class="mnode__face mnode__face--f"></i><i class="mnode__face mnode__face--r"></i><i class="mnode__face mnode__face--t"></i></span>
+              <span class="mnode__label">Deploy</span>
+            </button>
+            <span class="method__rail-line" aria-hidden="true"><i data-method-rail></i></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 09 CONTACT ============ -->
+  <section class="section section--contact" id="contact" aria-labelledby="contactTitle">
+    <canvas class="contact__orbit" data-contact-orbit aria-hidden="true"></canvas>
+    <div class="contact__glow" aria-hidden="true"></div>
+    <div class="wrap contact">
+      <div class="contact__left">
+        <p class="section__label scramble" data-scramble>— 09 START</p>
+        <h2 class="contact__title" id="contactTitle">Have a problem<br>worth automating?</h2>
+        <p class="contact__sub">Filling it in opens WhatsApp with the enquiry already written.</p>
+
+        <div class="contact__facts">
+          <div class="fact">
+            <p class="mono-label">WhatsApp / calls</p>
+            <a class="fact__big" href="tel:+919513578910">+91 95135 78910</a>
+            <a class="fact__big" href="tel:+919535078621">+91 95350 78621</a>
+            <a class="fact__link" href="https://wa.me/919513578910" target="_blank" rel="noopener" data-wa>Chat on WhatsApp →</a>
+          </div>
+          <div class="fact">
+            <p class="mono-label">Email</p>
+            <a href="mailto:spectertechnologies9@gmail.com">spectertechnologies9@gmail.com</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact__right">
+        <form class="enq" data-enq novalidate>
+          <div class="enq__row">
+            <label class="field__label" for="enqName">Your name <span aria-hidden="true">*</span></label>
+            <input class="field__input" id="enqName" name="name" type="text" autocomplete="name" required data-enq-name aria-describedby="enqNameErr" placeholder="Who are we speaking with?">
+            <p class="field__err" id="enqNameErr" data-enq-name-err hidden>Please tell us your name first.</p>
+          </div>
+
+          <div class="enq__row">
+            <label class="field__label" for="enqBiz">Business <span class="field__opt">(optional)</span></label>
+            <input class="field__input" id="enqBiz" name="business" type="text" autocomplete="organization" data-enq-biz placeholder="Business or clinic name">
+          </div>
+
+          <div class="enq__row">
+            <span class="field__label" id="enqNeedLabel">What do you need?</span>
+            <div class="select" data-select>
+              <button class="select__btn" type="button" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-controls="enqNeedList" aria-labelledby="enqNeedLabel enqNeedValue" data-select-btn>
+                <span class="select__value" id="enqNeedValue" data-select-value>Not sure yet</span>
+                <span class="select__chev" aria-hidden="true">⌄</span>
+              </button>
+              <ul class="select__list" id="enqNeedList" role="listbox" aria-labelledby="enqNeedLabel" tabindex="-1" data-select-list hidden>
+                <li class="select__opt" role="option" aria-selected="false" tabindex="-1" data-value="Website">Website</li>
+                <li class="select__opt" role="option" aria-selected="false" tabindex="-1" data-value="WhatsApp bot">WhatsApp bot</li>
+                <li class="select__opt" role="option" aria-selected="false" tabindex="-1" data-value="AI assistant">AI assistant</li>
+                <li class="select__opt" role="option" aria-selected="false" tabindex="-1" data-value="CRM / software">CRM / software</li>
+                <li class="select__opt" role="option" aria-selected="false" tabindex="-1" data-value="NFC cards">NFC cards</li>
+                <li class="select__opt" role="option" aria-selected="false" tabindex="-1" data-value="Custom automation">Custom automation</li>
+                <li class="select__opt is-selected" role="option" aria-selected="true" tabindex="-1" data-value="Not sure yet">Not sure yet</li>
+              </ul>
+              <input type="hidden" name="need" value="Not sure yet" data-select-input>
+            </div>
+          </div>
+
+          <div class="enq__row">
+            <label class="field__label" for="enqText">What keeps getting done by hand?</label>
+            <textarea class="field__area" id="enqText" name="text" rows="3" maxlength="600" data-enq-text placeholder="The repetitive part, the follow-ups, the thing that slips."></textarea>
+          </div>
+
+          <div class="enq__actions">
+            <button class="btn btn--primary btn--wide" type="submit" data-enq-send>
+              <span aria-hidden="true">◎</span> Send on WhatsApp
+            </button>
+            <button class="btn btn--ghost btn--wide" type="button" data-enq-mail>Send by email instead</button>
+          </div>
+
+          <p class="enq__note">No backend: nothing is submitted from the page; it only opens WhatsApp or your mail app with the text ready.</p>
+        </form>
+      </div>
+    </div>
+
+    <div class="sent" data-sent hidden>
+      <div class="sent__scrim" data-sent-close></div>
+      <div class="sent__card" role="status">
+        <span class="sent__check" aria-hidden="true">
+          <svg viewBox="0 0 48 48" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M10 25.5 20 35l18-22"/>
+          </svg>
+        </span>
+        <p class="sent__title">Message ready.</p>
+        <p class="sent__text">WhatsApp should be opening with your enquiry written. Tap anywhere to close.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer" id="footer">
+  <div class="wrap footer__inner">
+    <div class="footer__brand">
+      <span class="brand__hex brand__logo" aria-hidden="true"><img src="assets/img/specter-logo.png" alt="" width="26" height="26" decoding="async"></span>
+      <div>
+        <p class="footer__name">Specter Automations</p>
+        <p class="footer__tag">Technology. Automation. Built for Business.</p>
+      </div>
+    </div>
+
+    <div class="fcols">
+      <div class="fcol">
+        <p class="mono-label footer__head">Explore</p>
+        <a href="#systems">Systems</a>
+        <a href="#lab">Product Lab</a>
+        <a href="#property">3D Property</a>
+        <a href="#crm">CRM</a>
+        <a href="#work">Work</a>
+        <a href="#nfc">NFC</a>
+        <a href="#method">Method</a>
+      </div>
+      <div class="fcol" data-projects-col>
+        <p class="mono-label footer__head">Live projects</p>
+        <div data-footer-projects></div>
+      </div>
+      <div class="fcol">
+        <p class="mono-label footer__head">Contact</p>
+        <a href="tel:+919513578910">+91 95135 78910</a>
+        <a href="tel:+919535078621">+91 95350 78621</a>
+        <a href="https://wa.me/919513578910?text=Hi%20Specter%20Automations%2C%20I%27d%20like%20to%20talk%20about%20a%20project." target="_blank" rel="noopener" data-wa>WhatsApp</a>
+        <a href="mailto:spectertechnologies9@gmail.com">spectertechnologies9@gmail.com</a>
+      </div>
+      <div class="fcol fcol--next">
+        <p class="mono-label footer__head">Next</p>
+        <p class="fcol__note">Tell us the slow part. We will show you the system.</p>
+        <a class="btn btn--primary footer__cta" href="#contact">Start a project</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="wordmark" data-wordmark aria-hidden="true">
+    <span class="wordmark__letters" data-wordmark-letters>SPECTER</span>
+    <span class="wordmark__vignette"></span>
+  </div>
+
+  <div class="wrap fbase">
+    <p class="fbase__tag">Technology. Automation. Built for Business.</p>
+    <p class="fbase__copy">© 2026 Specter Automations</p>
+    <button class="fbase__top" type="button" data-back-to-top>
+      Back to top <span aria-hidden="true">↑</span>
+    </button>
+  </div>
+</footer>
+
+<script src="js/footer-interactive.js" defer></script>
+
+
+<noscript>
+  <style>
+    .loader,.cur,.rail,.hdr,.hero__stage,.hero__hint{display:none!important}
+    body.is-loading{overflow:auto!important}
+    .hero__content,.shell{opacity:1!important;transform:none!important}
+    .hero__title .word{opacity:1!important;transform:none!important}
+  </style>
+  <div class="noscript">This site uses JavaScript for the interactive Earth and demos. Contact Specter Automations at <a href="mailto:spectertechnologies9@gmail.com">spectertechnologies9@gmail.com</a> or <a href="tel:+919513578910">+91 95135 78910</a> or <a href="tel:+919535078621">+91 95350 78621</a>.</div>
+</noscript>
+  <!-- ============ SERVICE DETAIL DIALOG ============ -->
+  <div class="svc-dialog" id="sysDialog" role="dialog" aria-modal="true" aria-labelledby="sysDialogTitle" aria-hidden="true">
+    <div class="svc-dialog__scrim" data-close-sys></div>
+    <div class="svc-dialog__panel" id="sysDialogPanel">
+      <button class="svc-dialog__close" type="button" data-close-sys aria-label="Close detail">
+        <svg viewBox="0 0 16 16" width="16" height="16"><path d="M3 3l10 10M13 3L3 13" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
+      </button>
+
+      <div class="svc-dialog__media">
+        <div id="sysDialogArt" class="svc-dialog__art"></div>
+      </div>
+
+      <div class="svc-dialog__body">
+        <div class="svc-dialog__meta">
+          <span class="label" id="sysDialogId">S-01</span>
+          <span class="status status--working" id="sysDialogStatus"><i></i>Working product</span>
+        </div>
+        <h3 class="display svc-dialog__title" id="sysDialogTitle">AI Assistants</h3>
+        <p class="svc-dialog__sub" id="sysDialogSub">Conversational &amp; voice AI</p>
+        <p class="svc-dialog__desc" id="sysDialogDesc"></p>
+        <div class="svc-dialog__tags" id="sysDialogTags"></div>
+        <p class="svc-dialog__flow label" id="sysDialogFlow"></p>
+        <div class="svc-dialog__extra" id="sysDialogExtra" hidden></div>
+        <a class="btn btn--primary svc-dialog__cta" id="sysDialogCta" href="#contact">Open</a>
+      </div>
+    </div>
+  </div>
+
+
+<!-- ============ WORK PAGE VIEW =========================================
+     Self-contained full-viewport view. Opens on #/work or any
+     [data-open-work] click. Delete this block, the .wk- CSS block and
+     wk-page.js to remove the feature entirely.
+     All copy/links come from the WK / PROJECTS config in wk-page.js.
+     ================================================================== -->
+<div id="wkPage" class="wk-page" hidden data-lenis-prevent>
+  <a class="wk-skip" href="#wkMain">Skip to work</a>
+
+  <!-- ================= HEADER (single row) ================= -->
+  <header class="wk-header">
+    <!-- brand: <img> when WK.logoSrc is set, else a text wordmark -->
+    <a class="wk-brand" href="#top" data-wk="home" data-wk-brand aria-label="Home"></a>
+
+    <nav class="wk-nav" aria-label="Work page primary">
+      <a class="wk-nav__link" data-wk="about" href="#" data-wk-placeholder>About</a>
+      <!-- count renders as Visual Bank[12] -->
+      <a class="wk-nav__link" data-wk="visualBank" href="#/work">Visual&nbsp;Bank<span class="wk-nav__count" data-wk-count>[0]</span></a>
+      <a class="wk-nav__link" data-wk="techlab" href="#" data-wk-placeholder>Techlab</a>
+      <a class="wk-nav__link" data-wk="contactBooking" href="#" target="_blank" rel="noopener">Contact</a>
+      <a class="wk-nav__link" data-wk="blog" href="#" data-wk-placeholder>Blog</a>
+    </nav>
+
+    <button class="wk-burger" type="button" data-wk-burger aria-expanded="false" aria-controls="wkMenu">
+      <span class="wk-burger__bars" aria-hidden="true"><i></i><i></i></span>
+      <span class="wk-sr">Menu</span>
+    </button>
+
+    <nav class="wk-menu" id="wkMenu" aria-label="Work page menu" hidden>
+      <a data-wk="home" href="#top">HOME</a>
+      <a href="#/work">WORK</a>
+      <a data-wk="team" href="#" data-wk-placeholder>TEAM</a>
+    </nav>
+  </header>
+
+  <!-- ================= MAIN ================= -->
+  <main class="wk-main" id="wkMain">
+
+    <!-- heading: four single-letter elements, w o r k, uppercase via CSS.
+         aria-label carries the accessible name; letters are decorative. -->
+    <div class="wk-h1-wrap" id="wkH1Wrap" tabindex="-1">
+      <h1 class="wk-h1" aria-label="Work">
+        <span class="wk-h1__mask" aria-hidden="true"><span class="wk-h1__l">w</span></span><span class="wk-h1__mask" aria-hidden="true"><span class="wk-h1__l">o</span></span><span class="wk-h1__mask" aria-hidden="true"><span class="wk-h1__l">r</span></span><span class="wk-h1__mask" aria-hidden="true"><span class="wk-h1__l">k</span></span>
+      </h1>
+    </div>
+
+    <!-- 13 cards, rendered from PROJECTS -->
+    <ol class="wk-list" id="wkList" aria-label="Projects"></ol>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="wk-footer">
+
+    <!-- ---------- BLOCK A ---------- -->
+    <div class="wk-fblock wk-fblock--a" data-wk-foot-a>
+      <nav class="wk-fnav" aria-label="Footer">
+        <a data-wk="home" href="#top">HOME</a>
+        <a href="#/work">WORK</a>
+        <a data-wk="team" href="#" data-wk-placeholder>TEAM</a>
+      </nav>
+
+      <ul class="wk-social" data-wk-social-a aria-label="Social links"></ul>
+
+      <p class="wk-mail"><a data-wk-email href="#">hello@example.com</a></p>
+
+      <div class="wk-fgrid">
+        <section class="wk-block">
+          <h3 class="wk-block__label">OUR STUDIO</h3>
+          <p class="wk-block__text" data-wk-studio></p>
+        </section>
+
+        <section class="wk-block">
+          <h3 class="wk-block__label">CONTACT US</h3>
+          <p class="wk-block__text">
+            <a class="wk-block__cta" data-wk="bookInternal" href="#contact">Book a call</a><br>
+            or <a data-wk-email href="#">e-mail us</a> to collaborate together.
+          </p>
+        </section>
+      </div>
+
+      <div class="wk-parent">
+        <span class="wk-parent__logo" data-wk-parent-logo-a></span>
+        <span>Part of the
+          <a data-wk="parentBrandUrl" href="#" data-wk-parent-name>PARENT BRAND</a>
+          Universe</span>
+      </div>
+    </div>
+
+    <!-- ---------- BLOCK B (mirrored order) ---------- -->
+    <div class="wk-fblock wk-fblock--b" data-wk-foot-b>
+      <div class="wk-fgrid">
+        <section class="wk-block">
+          <h2 class="wk-block__label">OUR STUDIO</h2>
+          <p class="wk-block__text" data-wk-studio></p>
+        </section>
+
+        <section class="wk-block">
+          <h3 class="wk-block__label">CONTACT US</h3>
+          <p class="wk-block__text">
+            <a class="wk-block__cta" data-wk="bookExternal" href="#" target="_blank" rel="noopener">Book a call</a><br>
+            or <a data-wk-email href="#">e-mail us</a> to collaborate together.
+          </p>
+        </section>
+      </div>
+
+      <div class="wk-parent">
+        <span class="wk-parent__logo" data-wk-parent-logo-b></span>
+        <span>Part of the
+          <a data-wk="parentBrandUrl" href="#" data-wk-parent-name>PARENT BRAND</a>
+          Universe</span>
+      </div>
+
+      <nav class="wk-fnav" aria-label="Footer, repeated">
+        <a data-wk="home" href="#top">HOME</a>
+        <a href="#/work">WORK</a>
+        <a data-wk="team" href="#" data-wk-placeholder>TEAM</a>
+      </nav>
+
+      <ul class="wk-social" data-wk-social-b aria-label="Social links, repeated"></ul>
+
+      <p class="wk-mail"><a data-wk-email href="#">hello@example.com</a></p>
+    </div>
+
+    <p class="wk-legal">
+      <span>&copy; <span data-wk-year>2026</span> <span data-wk-parent-name>PARENT BRAND</span></span>
+      <a href="#/work">WORK</a>
+    </p>
+  </footer>
+</div>
+
+<script src="js/vendor/three.min.js" defer></script>
+
+<script src="js/vendor/gsap.min.js" defer></script>
+
+<script src="js/vendor/ScrollTrigger.min.js" defer></script>
+
+<script src="js/vendor/lenis.min.js" defer></script>
+
+<script src="js/step2.js" defer></script>
+
+<script src="js/step3.js" defer></script>
+
+<script src="js/hero-earth.js" defer></script>
+
+<script src="js/app.js" defer></script>
+
+<script src="js/earth-share.js" defer></script>
+
+<script src="js/cursor.js" defer></script>
+
+<script src="js/wk-page.js" defer></script>
+
+<script src="js/property.js" defer></script>
+
+<script src="js/failsafe.js" defer></script>
+</body>
+</html>

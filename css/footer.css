@@ -1,0 +1,32 @@
+/* ---- footer: interactive layer (additive) ---- */
+.footer{--fx:50%;--fy:30%;}
+.footer::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;opacity:0;transition:opacity .5s;
+  background:radial-gradient(420px circle at var(--fx) var(--fy),rgba(78,168,255,.10),transparent 70%);}
+.footer.is-lit::before{opacity:1;}
+.fcol a:not(.btn){position:relative;transition:color .25s,transform .3s var(--ease);}
+.fcol a:not(.btn)::after{content:"";position:absolute;left:0;bottom:2px;height:1px;width:100%;background:currentColor;
+  transform:scaleX(0);transform-origin:0 50%;transition:transform .35s var(--ease);}
+.fcol a:not(.btn):hover,.fcol a:not(.btn):focus-visible{transform:translateX(5px);}
+.fcol a:not(.btn):hover::after,.fcol a:not(.btn):focus-visible::after{transform:scaleX(1);}
+.fcol a:not(.btn):focus-visible{outline:none;color:var(--sun);}
+.fcols .fcol{opacity:0;transform:translateY(18px);transition:opacity .7s var(--ease),transform .7s var(--ease);}
+.fcols.is-in .fcol{opacity:1;transform:none;}
+.fcols.is-in .fcol:nth-child(2){transition-delay:.08s}
+.fcols.is-in .fcol:nth-child(3){transition-delay:.16s}
+.fcols.is-in .fcol:nth-child(4){transition-delay:.24s}
+.frow{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;}
+.fcopy{display:inline-flex;align-items:center;margin-left:0;padding:2px 7px;border:1px solid var(--line);border-radius:99px;
+  font:inherit;font-family:var(--font-mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-faint);
+  vertical-align:middle;transition:color .25s,border-color .25s,background-color .25s;}
+.fcopy:hover,.fcopy:focus-visible{color:var(--atmos);border-color:var(--atmos);}
+.fcopy.is-done{color:var(--aurora);border-color:var(--aurora);}
+.fclock{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-faint);}
+.fclock i{width:6px;height:6px;border-radius:50%;background:var(--text-faint);}
+.fclock.is-open i{background:var(--aurora);box-shadow:0 0 8px var(--aurora);}
+.fbase__top span{display:inline-block;transition:transform .3s var(--ease);}
+.fbase__top:hover span{transform:translateY(-4px);}
+@media (prefers-reduced-motion:reduce){
+  .fcols .fcol{opacity:1;transform:none;transition:none;}
+  .fcol a:not(.btn):hover{transform:none;}
+}
+@media (hover:none){.footer::before{display:none;}}

@@ -1,0 +1,5 @@
+# Optional, for Apache / cPanel hosts. Safe to delete.
+# Older servers may not know these types; the site needs them served correctly.
+AddType font/woff2 .woff2
+AddType image/webp .webp
+AddType image/svg+xml .svg

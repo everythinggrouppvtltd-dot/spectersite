@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1200" width="1600" height="1200">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#05131b"/><stop offset="1" stop-color="#0b2a38"/></linearGradient>
+<radialGradient id="r" cx=".8" cy=".15" r=".7"><stop offset="0" stop-color="#6fb8ff" stop-opacity=".28"/><stop offset="1" stop-color="#6fb8ff" stop-opacity="0"/></radialGradient>
+<pattern id="p" width="80" height="80" patternUnits="userSpaceOnUse"><path d="M80 0H0V80" fill="none" stroke="#9fd0e6" stroke-opacity=".06"/></pattern></defs>
+<rect width="1600" height="1200" fill="url(#g)"/><rect width="1600" height="1200" fill="url(#p)"/><rect width="1600" height="1200" fill="url(#r)"/>
+<text x="100" y="150" font-family="Courier New,monospace" font-size="30" letter-spacing="6" fill="#8fb4c2">LIVE WEBSITE</text>
+<text x="100" y="560" font-family="Helvetica,Arial,sans-serif" font-size="108" font-weight="600" letter-spacing="-3" fill="#EAF2F4">Wallspace</text>
+<text x="100" y="1060" font-family="Courier New,monospace" font-size="34" fill="#8fb4c2">spectertechnologies9-automation.github.io/wallspace-demo</text>
+<rect x="1180" y="980" width="320" height="100" rx="50" fill="none" stroke="#9fd0e6" stroke-opacity=".5" stroke-width="3"/>
+<text x="1340" y="1043" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="38" fill="#EAF2F4">Open →</text></svg>

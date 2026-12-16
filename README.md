@@ -1,0 +1,64 @@
+# Specter Automations website
+
+A static site with no build step. Upload the contents of this folder to any web host. Every path is relative, so the site works at a domain root (`https://example.com/`) or in a subfolder (`https://example.com/site/`).
+
+## Folder layout
+
+```
+index.html              markup only; links every file below
+css/main.css            core styles (design system, sections, palettes)
+css/footer.css          footer interactive layer
+css/property.css        3D Property section + Property Enquiry Automation
+js/perf-shim.js         loads first, in <head>, without defer
+js/footer-interactive.js
+js/vendor/              three.min.js, gsap.min.js, ScrollTrigger.min.js, lenis.min.js
+js/step2.js  js/step3.js  js/hero-earth.js  js/app.js
+js/earth-share.js  js/cursor.js  js/wk-page.js  js/property.js  js/failsafe.js
+assets/fonts/           woff2 fonts
+assets/img/             logo, favicon, Systems images, Work covers
+assets/textures/        Earth textures (webp)
+.htaccess               optional MIME types for older Apache/cPanel servers
+.nojekyll               lets GitHub Pages serve the folder as-is
+```
+
+Scripts at the end of `<body>` load with `defer`, in the same order as the original single-file build.
+
+## Test it locally first
+
+The site has to be served over `http://`. If you double-click `index.html` and open it as `file://`, the browser blocks the fonts and the Earth textures. Run one of these commands from this folder:
+
+```
+npx serve .
+```
+
+```
+python3 -m http.server 8000
+```
+
+Then open the address the command prints (for the Python command, `http://localhost:8000`).
+
+## Upload
+
+### cPanel / shared hosting
+1. Open **File Manager** and go to `public_html` (or a subfolder if the site should live at `/something/`).
+2. Upload the ZIP, then use **Extract**. Make sure `index.html` ends up directly inside the target folder, not inside an extra nested folder.
+3. Keep `.htaccess`. If File Manager hides dotfiles, turn on *Show Hidden Files* in Settings.
+4. Open the domain and hard-refresh the page.
+
+### Netlify
+- Drag and drop: open *Sites → Add new site → Deploy manually* and drop this folder (or the ZIP).
+- Git: push the folder to a repository, connect it in Netlify, leave *Build command* empty and set *Publish directory* to the folder that holds `index.html`.
+
+### Vercel
+1. *Add New → Project*, then import the repository (or run `npx vercel` in this folder).
+2. Framework preset: **Other**. Leave the build command empty. Output directory: `.` (the folder that holds `index.html`).
+
+### GitHub Pages
+1. Push this folder's contents to a repository. Put `index.html` at the repository root, or inside `/docs`.
+2. *Settings → Pages → Build and deployment → Deploy from a branch*, then pick the branch and `/ (root)` or `/docs`.
+3. The site appears at `https://<user>.github.io/<repo>/`. Because every path is relative, the subfolder works without changes.
+
+## Notes
+- The Earth first tries the sharper 4K textures from the jsDelivr CDN. If the CDN can't be reached, it falls back to the local files in `assets/textures/`, which is the same behaviour as before.
+- To change the WhatsApp number used by the new sections, search for `919513578910` in `index.html`, `js/step2.js` and `js/property.js`.
+- The 3D Property section and the Real Estate scenario use placeholder data: units, areas and the project name are illustrative. Edit `UNITS` in `js/property.js` and `D_*` in `js/step2.js`.
