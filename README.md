@@ -8,15 +8,20 @@ A static site with no build step. Upload the contents of this folder to any web 
 index.html              markup only; links every file below
 css/main.css            core styles (design system, sections, palettes)
 css/footer.css          footer interactive layer
-css/property.css        3D Property section + Property Enquiry Automation
+css/property.css        3D Property section, its real estate demo, and Property Enquiry Automation
 js/perf-shim.js         loads first, in <head>, without defer
 js/footer-interactive.js
 js/vendor/              three.min.js, gsap.min.js, ScrollTrigger.min.js, lenis.min.js
 js/step2.js  js/step3.js  js/hero-earth.js  js/app.js
-js/earth-share.js  js/cursor.js  js/wk-page.js  js/property.js  js/failsafe.js
+js/earth-share.js  js/cursor.js  js/wk-page.js
+js/property-scene.js    the 3D apartment + tower (textures generated in the browser)
+js/property.js          walkthrough controller + floor plan
+js/property-lab.js      real estate assistant demo inside 3D Property
+js/failsafe.js
 assets/fonts/           woff2 fonts
 assets/img/             logo, favicon, Systems images, Work covers
 assets/textures/        Earth textures (webp)
+assets/property/stills/ five pre-rendered views: poster + no-WebGL fallback
 .htaccess               optional MIME types for older Apache/cPanel servers
 .nojekyll               lets GitHub Pages serve the folder as-is
 ```
@@ -61,4 +66,4 @@ Then open the address the command prints (for the Python command, `http://localh
 ## Notes
 - The Earth first tries the sharper 4K textures from the jsDelivr CDN. If the CDN can't be reached, it falls back to the local files in `assets/textures/`, which is the same behaviour as before.
 - To change the WhatsApp number used by the new sections, search for `919513578910` in `index.html`, `js/step2.js` and `js/property.js`.
-- The 3D Property section and the Real Estate scenario use placeholder data: units, areas and the project name are illustrative. Edit `UNITS` in `js/property.js` and `D_*` in `js/step2.js`.
+- The 3D Property section and the Real Estate scenario use placeholder data: units, areas and the project name are illustrative. Edit `UNITS` in `js/property.js`, `PRESETS` in `js/property-lab.js` and `D_*` in `js/step2.js`. "Velora Residences" is an invented sample project.
