@@ -47,6 +47,7 @@
 <link rel="stylesheet" href="css/main.css">
 <link rel="stylesheet" href="css/footer.css">
 <link rel="stylesheet" href="css/property.css">
+<link rel="stylesheet" href="css/immersive.css">
 </head>
 <body class="is-loading">
 
@@ -1208,59 +1209,67 @@
       </div>
 
       <!-- C. RAG walkthrough -->
-      <div class="rag" id="rag">
-        <div class="rag__head">
-          <p class="mono-label rag__eyebrow">Inside Clinic AI · prototype</p>
-          <h3 class="rag__title">How an answer is made</h3>
-          <div class="rag__steps" data-rag-steps>
-            <span class="rag__step" data-step="1"><i>01</i>Business information</span>
-            <span class="rag__step" data-step="2"><i>02</i>Retrieval</span>
-            <span class="rag__step" data-step="3"><i>03</i>Answer generation</span>
-            <span class="rag__step" data-step="4"><i>04</i>Conversation</span>
-          </div>
-        </div>
-
-        <div class="rag__grid">
-          <div class="rag__left">
-            <div class="rag__query mono-label">
-              <span class="rag__prompt" aria-hidden="true">›</span>
-              <span data-rag-query aria-live="polite">Do you do root canal treatment? What does it cost and can I book?</span>
+      <div class="rag rx" id="rag" data-rx>
+        <div class="rx__pin" data-rx-pin>
+          <div class="rag__head rx__head">
+            <div class="rx__headl">
+              <p class="mono-label rag__eyebrow">Inside Clinic AI · prototype</p>
+              <h3 class="rag__title">How an answer is made</h3>
             </div>
-            <div class="rag__graph" data-rag-graph aria-label="Illustrative knowledge graph with nine topics around an index" role="img">
-              <svg class="rag__links" viewBox="0 0 400 340" aria-hidden="true" data-rag-links></svg>
-              <span class="rag__hub" style="--a:-90deg" data-node="index">index</span>
-              <span class="rag__node" style="--a:-90deg" data-node="Root canal">Root canal</span>
-              <span class="rag__node" style="--a:-50deg" data-node="Fees &amp; payments">Fees &amp; payments</span>
-              <span class="rag__node" style="--a:-10deg" data-node="Appointments">Appointments</span>
-              <span class="rag__node" style="--a:30deg" data-node="Whitening">Whitening</span>
-              <span class="rag__node" style="--a:70deg" data-node="Opening hours">Opening hours</span>
-              <span class="rag__node" style="--a:110deg" data-node="Emergency care">Emergency care</span>
-              <span class="rag__node" style="--a:150deg" data-node="Insurance">Insurance</span>
-              <span class="rag__node" style="--a:190deg" data-node="Kids dentistry">Kids dentistry</span>
-              <span class="rag__node" style="--a:230deg" data-node="Aftercare">Aftercare</span>
-            </div>
-            <button class="btn btn--primary btn--sm rag__run" type="button" data-rag-run>Run a sample query</button>
+            <ol class="rag__steps rx__steps" data-rag-steps aria-label="Stages of the answer">
+              <li class="rag__step" data-step="1"><i>01</i>Business information<b class="rx__stepbar" aria-hidden="true"><s></s></b></li>
+              <li class="rag__step" data-step="2"><i>02</i>Retrieval<b class="rx__stepbar" aria-hidden="true"><s></s></b></li>
+              <li class="rag__step" data-step="3"><i>03</i>Answer generation<b class="rx__stepbar" aria-hidden="true"><s></s></b></li>
+              <li class="rag__step" data-step="4"><i>04</i>Conversation<b class="rx__stepbar" aria-hidden="true"><s></s></b></li>
+            </ol>
           </div>
 
-          <div class="rag__right">
-            <div class="rag__chat">
-              <div class="rag__bubble rag__bubble--user">
-                <p>Do you do root canal treatment? What does it cost and can I book?</p>
-                <span class="rag__time mono-label">simulated input</span>
+          <div class="rx__stage" data-rx-stage>
+            <div class="rx__space" data-rx-space>
+              <div class="rx__presets" role="tablist" aria-label="Sample questions">
+                <button class="rx__preset is-on" type="button" role="tab" aria-selected="true" data-rx-preset="0">Root canal · cost · booking</button>
+                <button class="rx__preset" type="button" role="tab" aria-selected="false" tabindex="-1" data-rx-preset="1">Kids · Sunday</button>
+                <button class="rx__preset" type="button" role="tab" aria-selected="false" tabindex="-1" data-rx-preset="2">Tooth pain at night</button>
               </div>
-              <div class="rag__bubble rag__bubble--bot">
-                <p data-rag-answer>Press “Run a sample query” to watch the answer assemble from your knowledge base.</p>
-                <div class="rag__sources" data-rag-sources hidden>
-                  <span class="mono-label">Sources used:</span>
-                  <div class="chips">
-                    <span class="chip">Root canal</span>
-                    <span class="chip">Fees &amp; payments</span>
-                    <span class="chip">Appointments</span>
+              <div class="rag__query rx__query" data-rx-querybox>
+                <span class="rag__prompt" aria-hidden="true">›</span>
+                <span class="rx__qtext" data-rag-query>Do you do root canal treatment? What does it cost and can I book?</span><span class="rx__caret" aria-hidden="true"></span>
+              </div>
+              <div class="rx__chips" data-rx-chips aria-hidden="true"></div>
+              <div class="rx__labels" data-rx-labels aria-hidden="true"></div>
+              <div class="rx__docs" data-rx-docs aria-hidden="true"></div>
+              <p class="rx__caption mono-label" aria-hidden="true"><span data-rx-caption>Knowledge base · 9 topics</span></p>
+            </div>
+
+            <div class="rx__chat rag__right">
+              <div class="rx__chathead">
+                <span class="rx__avatar" aria-hidden="true">NS</span>
+                <span class="rx__who"><strong>NovaSmile assistant</strong><span class="mono-label">demo · synthetic clinic</span></span>
+              </div>
+              <div class="rx__thread">
+                <div class="rag__bubble rag__bubble--user rx__bubble rx__bubble--user">
+                  <p data-rx-userq>Do you do root canal treatment? What does it cost and can I book?</p>
+                  <span class="rag__time mono-label">simulated input</span>
+                </div>
+                <div class="rag__bubble rag__bubble--bot rx__bubble rx__bubble--bot" data-rx-bot>
+                  <span class="rx__typing" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <p data-rag-answer aria-live="polite"></p>
+                  <div class="rag__sources rx__sources" data-rag-sources>
+                    <span class="mono-label">Sources used</span>
+                    <div class="chips" data-rx-sources></div>
                   </div>
                 </div>
+                <div class="rx__slot" data-rx-slot>
+                  <span class="mono-label">Suggested slot · illustrative</span>
+                  <span class="rx__slotbtn" data-rx-slottext>Tue · 11:00 am — Book consultation</span>
+                </div>
+              </div>
+              <div class="rx__foot">
+                <button class="btn btn--primary btn--sm rag__run" type="button" data-rag-run>Run a sample query</button>
+                <p class="rag__note">Illustrative walkthrough, tested on NovaSmile Dental Care, a synthetic dataset, not a real clinic.</p>
               </div>
             </div>
-            <p class="rag__note">Illustrative walkthrough, tested on NovaSmile Dental Care, a synthetic dataset, not a real clinic.</p>
+            <canvas class="rx__canvas" data-rx-canvas aria-hidden="true"></canvas>
           </div>
         </div>
       </div>
@@ -1855,20 +1864,14 @@
       <p class="method-sub">Automation fails when it is bolted onto a process nobody looked at, so the work starts with the process and builds the smallest system that removes the work.</p>
     </div>
 
-    <div class="method__pin" data-method-pin>
-      <div class="method__sticky">
-        <div class="method__bg" aria-hidden="true"></div>
-        <div class="wrap method__inner">
-          <div class="method__left">
+    <div class="method__pin" data-method-pin data-mx>
+      <div class="method__sticky mx">
+        <canvas class="mx__canvas" data-mx-canvas aria-hidden="true"></canvas>
+        <div class="wrap mx__inner">
+          <div class="mx__copy">
             <p class="mono-label method__eyebrow">— How the work happens</p>
-            <div class="method__nums" aria-hidden="true">
-              <span class="method__num is-active" data-mnum="0">01</span>
-              <span class="method__num" data-mnum="1">02</span>
-              <span class="method__num" data-mnum="2">03</span>
-              <span class="method__num" data-mnum="3">04</span>
-              <span class="method__num" data-mnum="4">05</span>
-            </div>
-            <div class="method__steps">
+            <div class="mx__num" aria-hidden="true"><span class="mx__d">0</span><span class="mx__d mx__roll"><span class="mx__col" data-mx-col><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i></span></span></div>
+            <div class="method__steps mx__steps" aria-live="polite">
               <article class="mstep is-active" data-mstep="0">
                 <p class="mstep__tag mono-label">Step 01 · Problem</p>
                 <h3 class="mstep__title">Problem</h3>
@@ -1896,43 +1899,22 @@
               </article>
             </div>
           </div>
-
-          <div class="method__right">
-            <div class="method__canvas-wrap">
-              <canvas id="methodCanvas" aria-hidden="true"></canvas>
-              <span class="method__canvas-label mono-label">Process → System</span>
-              <span class="method__canvas-tag mono-label">Illustration</span>
-              <div class="method__readout mono-label">
-                <span data-method-phase>tangled workflow</span>
-                <span class="method__readout-bar"><i data-method-progress></i></span>
-              </div>
-            </div>
+          <div class="mx__hud" aria-hidden="true">
+            <span class="mx__hudl mono-label">Process → System</span>
+            <span class="mx__phase mono-label" data-method-phase>tangled workflow</span>
+            <span class="mx__bar"><i data-method-progress></i></span>
+            <span class="mx__tag mono-label" data-mx-tag>Illustration</span>
           </div>
         </div>
 
-        <div class="wrap method__railwrap">
-          <div class="method__rail" role="tablist" aria-label="Method steps">
-            <button class="mnode is-active" type="button" role="tab" aria-selected="true" aria-controls="methodTitle" data-mnode="0">
-              <span class="mnode__cube" aria-hidden="true"><i class="mnode__face mnode__face--f"></i><i class="mnode__face mnode__face--r"></i><i class="mnode__face mnode__face--t"></i></span>
-              <span class="mnode__label">Problem</span>
-            </button>
-            <button class="mnode" type="button" role="tab" aria-selected="false" aria-controls="methodTitle" data-mnode="1" tabindex="-1">
-              <span class="mnode__cube" aria-hidden="true"><i class="mnode__face mnode__face--f"></i><i class="mnode__face mnode__face--r"></i><i class="mnode__face mnode__face--t"></i></span>
-              <span class="mnode__label">Understand</span>
-            </button>
-            <button class="mnode" type="button" role="tab" aria-selected="false" aria-controls="methodTitle" data-mnode="2" tabindex="-1">
-              <span class="mnode__cube" aria-hidden="true"><i class="mnode__face mnode__face--f"></i><i class="mnode__face mnode__face--r"></i><i class="mnode__face mnode__face--t"></i></span>
-              <span class="mnode__label">Design</span>
-            </button>
-            <button class="mnode" type="button" role="tab" aria-selected="false" aria-controls="methodTitle" data-mnode="3" tabindex="-1">
-              <span class="mnode__cube" aria-hidden="true"><i class="mnode__face mnode__face--f"></i><i class="mnode__face mnode__face--r"></i><i class="mnode__face mnode__face--t"></i></span>
-              <span class="mnode__label">Build</span>
-            </button>
-            <button class="mnode" type="button" role="tab" aria-selected="false" aria-controls="methodTitle" data-mnode="4" tabindex="-1">
-              <span class="mnode__cube" aria-hidden="true"><i class="mnode__face mnode__face--f"></i><i class="mnode__face mnode__face--r"></i><i class="mnode__face mnode__face--t"></i></span>
-              <span class="mnode__label">Deploy</span>
-            </button>
-            <span class="method__rail-line" aria-hidden="true"><i data-method-rail></i></span>
+        <div class="wrap method__railwrap mx__railwrap">
+          <div class="method__rail mx__rail" role="tablist" aria-label="Method steps">
+            <span class="method__rail-line mx__spine" aria-hidden="true"><i data-method-rail></i></span>
+            <button class="mnode is-active" type="button" role="tab" aria-selected="true" aria-controls="methodTitle" data-mnode="0"><span class="mx__dot" aria-hidden="true"></span><span class="mnode__label">Problem</span></button>
+            <button class="mnode" type="button" role="tab" aria-selected="false" aria-controls="methodTitle" data-mnode="1" tabindex="-1"><span class="mx__dot" aria-hidden="true"></span><span class="mnode__label">Understand</span></button>
+            <button class="mnode" type="button" role="tab" aria-selected="false" aria-controls="methodTitle" data-mnode="2" tabindex="-1"><span class="mx__dot" aria-hidden="true"></span><span class="mnode__label">Design</span></button>
+            <button class="mnode" type="button" role="tab" aria-selected="false" aria-controls="methodTitle" data-mnode="3" tabindex="-1"><span class="mx__dot" aria-hidden="true"></span><span class="mnode__label">Build</span></button>
+            <button class="mnode" type="button" role="tab" aria-selected="false" aria-controls="methodTitle" data-mnode="4" tabindex="-1"><span class="mx__dot" aria-hidden="true"></span><span class="mnode__label">Deploy</span></button>
           </div>
         </div>
       </div>
@@ -1941,29 +1923,29 @@
 
   <!-- ============ 09 CONTACT ============ -->
   <section class="section section--contact" id="contact" aria-labelledby="contactTitle">
-    <canvas class="contact__orbit" data-contact-orbit aria-hidden="true"></canvas>
+    <canvas class="sx__field" data-sx-field aria-hidden="true"></canvas>
     <div class="contact__glow" aria-hidden="true"></div>
-    <div class="wrap contact">
+    <div class="wrap contact sx" data-sx>
       <div class="contact__left">
         <p class="section__label scramble" data-scramble>— 09 START</p>
-        <h2 class="contact__title" id="contactTitle">Have a problem<br>worth automating?</h2>
+        <h2 class="contact__title sx__title" id="contactTitle" data-sx-title>Have a problem<br>worth automating?</h2>
         <p class="contact__sub">Filling it in opens WhatsApp with the enquiry already written.</p>
 
-        <div class="contact__facts">
-          <div class="fact">
+        <div class="contact__facts sx__cards">
+          <div class="fact sx__card">
             <p class="mono-label">WhatsApp / calls</p>
-            <a class="fact__big" href="tel:+919513578910">+91 95135 78910</a>
-            <a class="fact__big" href="tel:+919535078621">+91 95350 78621</a>
+            <div class="sx__row"><a class="fact__big" href="tel:+919513578910">+91 95135 78910</a><button class="sx__copy" type="button" data-sx-copy="+91 95135 78910" aria-label="Copy +91 95135 78910">Copy</button></div>
+            <div class="sx__row"><a class="fact__big" href="tel:+919535078621">+91 95350 78621</a><button class="sx__copy" type="button" data-sx-copy="+91 95350 78621" aria-label="Copy +91 95350 78621">Copy</button></div>
             <a class="fact__link" href="https://wa.me/919513578910" target="_blank" rel="noopener" data-wa>Chat on WhatsApp →</a>
           </div>
-          <div class="fact">
+          <div class="fact sx__card">
             <p class="mono-label">Email</p>
-            <a href="mailto:spectertechnologies9@gmail.com">spectertechnologies9@gmail.com</a>
+            <div class="sx__row"><a href="mailto:spectertechnologies9@gmail.com">spectertechnologies9@gmail.com</a><button class="sx__copy" type="button" data-sx-copy="spectertechnologies9@gmail.com" aria-label="Copy email address">Copy</button></div>
           </div>
         </div>
       </div>
 
-      <div class="contact__right">
+      <div class="contact__right sx__right">
         <form class="enq" data-enq novalidate>
           <div class="enq__row">
             <label class="field__label" for="enqName">Your name <span aria-hidden="true">*</span></label>
@@ -2010,6 +1992,24 @@
 
           <p class="enq__note">No backend: nothing is submitted from the page; it only opens WhatsApp or your mail app with the text ready.</p>
         </form>
+
+        <div class="sx__phone" role="group" aria-label="Live preview of your WhatsApp message">
+          <div class="sx__screen">
+            <div class="sx__bar">
+              <span class="sx__av" aria-hidden="true"><img src="assets/img/specter-logo.png" alt="" width="18" height="18"></span>
+              <span class="sx__name"><strong>Specter Automations</strong><span class="mono-label" data-sx-status>WhatsApp · +91 95135 78910</span></span>
+            </div>
+            <div class="sx__chat" data-sx-chat>
+              <span class="sx__day mono-label">Today</span>
+              <div class="sx__hint" data-sx-hint>Your message builds here as you type.</div>
+            </div>
+            <div class="sx__compose">
+              <div class="sx__draft" data-sx-draft aria-live="polite"></div>
+              <span class="sx__send" data-sx-sendicon aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M3 20.5 21 12 3 3.5l.02 6.6L15 12 3.02 13.9z"/></svg></span>
+            </div>
+          </div>
+          <p class="sx__cap mono-label">Live preview · exactly what will be sent</p>
+        </div>
       </div>
     </div>
 
@@ -2278,6 +2278,9 @@
 
 <script src="js/property.js" defer></script>
 <script src="js/property-lab.js" defer></script>
+<script src="js/rag-fx.js" defer></script>
+<script src="js/method-fx.js" defer></script>
+<script src="js/start-fx.js" defer></script>
 
 <script src="js/failsafe.js" defer></script>
 </body>

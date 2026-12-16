@@ -1527,6 +1527,7 @@
   function initMethod() {
     var section = q('#method');
     if (!section) return;
+    if (q('[data-mx]', section)) return; /* the five-act stage lives in method-fx.js */
     var pin = q('[data-method-pin]', section);
     var sticky = q('.method__sticky', section);
     var canvas = q('#methodCanvas');

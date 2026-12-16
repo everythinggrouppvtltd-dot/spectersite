@@ -9,12 +9,16 @@ index.html              markup only; links every file below
 css/main.css            core styles (design system, sections, palettes)
 css/footer.css          footer interactive layer
 css/property.css        3D Property section, its real estate demo, and Property Enquiry Automation
+css/immersive.css       "How an answer is made", 08 Method and 09 Start
 js/perf-shim.js         loads first, in <head>, without defer
 js/footer-interactive.js
 js/vendor/              three.min.js, gsap.min.js, ScrollTrigger.min.js, lenis.min.js
 js/step2.js  js/step3.js  js/hero-earth.js  js/app.js
 js/earth-share.js  js/cursor.js  js/wk-page.js
 js/property.js          walkthrough (renders, 360° view, plan overlay) + floor plate
+js/rag-fx.js            "How an answer is made": pinned story, constellation, 3 sample questions
+js/method-fx.js         08 Method: five-act scroll stage (tangle → running system)
+js/start-fx.js          09 Start: live WhatsApp preview, copy buttons, background field
 js/property-lab.js      real estate assistant demo inside 3D Property
 js/failsafe.js
 assets/fonts/           woff2 fonts
@@ -64,5 +68,6 @@ Then open the address the command prints (for the Python command, `http://localh
 
 ## Notes
 - The Earth first tries the sharper 4K textures from the jsDelivr CDN. If the CDN can't be reached, it falls back to the local files in `assets/textures/`, which is the same behaviour as before.
-- To change the WhatsApp number used by the new sections, search for `919513578910` in `index.html`, `js/step2.js` and `js/property.js`.
+- To change the WhatsApp number used by the new sections, search for `919513578910` in `index.html`, `js/step2.js`, `js/step3.js` and `js/property.js`. The Start preview builds the same text as `body()` in `js/step3.js`; if you change one wording, change the other (`bodyHTML()` in `js/start-fx.js`).
+- The sample questions in "How an answer is made" are `PRESETS` in `js/rag-fx.js` (synthetic NovaSmile data).
 - The 3D Property section and the Real Estate scenario use placeholder data: units, areas and the project name are illustrative. Edit `UNITS` and `SPOTS` in `js/property.js`, `PRESETS` in `js/property-lab.js` and `D_*` in `js/step2.js`. The renders were made offline with a small path tracer; swap them for your own project's renders by keeping the same file names and sizes. "Velora Residences" is an invented sample project.
