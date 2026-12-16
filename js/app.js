@@ -469,6 +469,23 @@
       });
     });
 
+    /* Safety net: pins created later (method, rag, property) change section
+       heights after these triggers were measured. Re-derive the active
+       section from live positions on scroll, so the rail can never lag. */
+    var spyEls = spyTargets.map(function (id) { return doc.getElementById(id); }).filter(Boolean);
+    var spyQueued = false;
+    function spyCheck() {
+      spyQueued = false;
+      var mid = window.innerHeight * 0.5, hit = null;
+      for (var i = 0; i < spyEls.length; i++) {
+        var r = spyEls[i].getBoundingClientRect();
+        if (r.top <= mid && r.bottom > mid) { hit = spyEls[i].id; break; }
+      }
+      if (hit) setActive(hit);
+    }
+    window.addEventListener('scroll', function () { if (!spyQueued) { spyQueued = true; requestAnimationFrame(spyCheck); } }, { passive: true });
+    setTimeout(spyCheck, 1200);
+
     // Footer has no numbered nav item; clear the "Start" highlight is not wanted,
     // so contact stays active into the footer.
   }

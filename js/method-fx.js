@@ -169,7 +169,7 @@
     /* threads */
     var scan = seg(P, 0.95, 1.85);             /* scan plane position 0..1 */
     var collapse = sm(seg(P, 1.9, 2.6));
-    var threadA = 1 - sm(seg(P, 2.35, 2.95)) * 0.9 - tilt * 0.1;
+    var threadA = 1 - sm(seg(P, 2.0, 2.45));
     if (threadA > 0.02) {
       ctx.lineCap = 'round';
       for (var ti = 0; ti < THREADS; ti++) {
@@ -299,7 +299,7 @@
       if (dotA < at + 0.005 && boxT === 0) return;
       var slide = P < 3.05 ? 1 : eo(seg(P, 3.1 + i * 0.07, 3.55 + i * 0.07));
       var lockT = seg(P, 3.5 + i * 0.07, 3.6 + i * 0.07);
-      items.push({ n: n, i: i, du: (1 - slide) * (i % 2 ? 0.05 : -0.05), dv: (1 - slide) * -0.12, dz: (1 - slide) * 60, lock: P < 3.05 ? 1 : lockT, safe: false });
+      items.push({ n: n, i: i, du: 0, dv: 0, dz: (1 - slide) * 70, a: P < 3.05 ? 1 : 0.25 + 0.75 * slide, lock: P < 3.05 ? 1 : lockT, safe: false });
     });
     if (fsT > 0.3) items.push({ n: SAFE, i: 7, du: 0, dv: 0, dz: P < 3.05 ? 0 : (1 - eo(seg(P, 3.3, 3.7))) * 60, lock: 1, safe: true, a: sm(seg(fsT, 0.3, 0.6)) });
     gTiles.forEach(function (g) { items.push({ glyph: g }); });
@@ -307,7 +307,7 @@
     items.forEach(function (it) { var n = it.glyph || it.n; it.depth = pr(n.u + (it.du || 0), n.v + (it.dv || 0), 0)[2]; });
     items.sort(function (a, b) { return a.depth - b.depth; });
 
-    var bw = this.compact ? 0.14 : 0.118, bh = this.compact ? 0.11 : 0.095;
+    var bw = Math.min(0.16 * 0.7, (this.compact ? 104 : 132) / Math.max(1, BW)), bh = Math.min(0.1, (this.compact ? 34 : 44) / Math.max(1, BH));
     var pulseAt = this._pulse || [];
     items.forEach(function (it) {
       if (it.glyph) { self.tile(it.glyph, h); return; }
@@ -316,7 +316,7 @@
       if (n === NODES[0]) u = Math.max(u, w2 + 0.005);
       if (n === NODES[6]) u = Math.min(u, 1 - w2 - 0.005);
       var heat = it.safe ? 0 : (pulseAt[it.i] || 0) * runT;
-      var alpha = it.safe ? (it.a || 0) : 1;
+      var alpha = it.a != null ? it.a : 1;
       self.box(u, v, w2, h2, z0, z0 + h, boxT, heat, alpha, it.safe, it.lock);
       if (boxT > 0.4) {
         var c = pr(u, v, z0 + h);
@@ -443,6 +443,7 @@
       t.innerHTML = words.map(function (w) { return '<span class="mx__wm" aria-hidden="true"><span class="mx__w">' + w + '</span></span>'; }).join(' ');
     });
 
+    steps.forEach(function (s) { qa('.mx__w', s).forEach(function (w, j) { w.style.transitionDelay = (0.06 + j * 0.07).toFixed(2) + 's'; }); });
     var scene = new Scene(canvas);
     var dust = [];
     for (var i = 0; i < 70; i++) dust.push({ x: Math.random(), y: Math.random(), z: Math.random(), s: 0.5 + Math.random() });
@@ -485,34 +486,25 @@
     }
 
     function paintCopy() {
-      var i = clamp(Math.floor(P), 0, 4);
-      setActive(i);
-      var roll = Math.floor(Math.min(P, 4.999)) + sm(clamp(((P % 1) - 0.86) / 0.14, 0, 1)) * (P < 4 ? 1 : 0);
-      if (col) col.style.transform = 'translateY(' + (-roll * 20).toFixed(3) + '%)';
-      steps.forEach(function (s, k) {
-        var lp = P - k;
-        var inT = k === 0 ? 1 : sm(seg(lp, -0.02, 0.22));
-        var outT = k === 4 ? 0 : sm(seg(lp, 0.86, 1.0));
-        var ws = qa('.mx__w', s);
-        ws.forEach(function (w, j) {
-          var a = k === 0 ? 1 : sm(seg(lp, -0.04 + j * 0.06, 0.18 + j * 0.06));
-          var y = (1 - a) * 105 - outT * 105;
-          w.style.transform = 'translate3d(0,' + y.toFixed(2) + '%,0)';
+      /* the step copy switches on the current act and animates on its own
+         clock (CSS), so it is never left half-faded between acts */
+      var i = clamp(Math.floor(P + 0.04), 0, 4);
+      if (i !== active) {
+        setActive(i);
+        steps.forEach(function (s, k) {
+          s.classList.toggle('is-past', k < i);
+          s.classList.toggle('is-next', k > i);
+          s.setAttribute('aria-hidden', k === i ? 'false' : 'true');
         });
-        var vis = inT * (1 - outT);
-        s.style.opacity = vis.toFixed(3);
-        s.style.visibility = vis > 0.01 ? 'visible' : 'hidden';
-        var tx = q('.mstep__text', s), tg = q('.mstep__tag', s);
-        if (tx) { tx.style.transform = 'translate3d(0,' + ((1 - inT) * 16 - outT * 10).toFixed(2) + 'px,0)'; tx.style.filter = 'blur(' + ((1 - inT) * 4 + outT * 3).toFixed(2) + 'px)'; }
-        if (tg) tg.style.transform = 'translate3d(' + ((1 - inT) * -12).toFixed(2) + 'px,0,0)';
-      });
+        if (col) col.style.transform = 'translateY(' + (-i * 20) + '%)';
+      }
       var f = clamp(P / 5, 0, 1);
       if (progEl) progEl.style.width = (f * 100).toFixed(2) + '%';
       if (railFill) railFill.style.transform = 'scaleX(' + clamp(P / 4.5, 0, 1).toFixed(4) + ')';
       if (tagEl) {
         if (P >= 4.05) {
           var secs = Math.floor(time - runStart);
-          tagEl.textContent = 'Running · illustration · ' + String(Math.floor(secs / 60)).padStart(2, '0') + ':' + String(secs % 60).padStart(2, '0');
+          tagEl.textContent = 'Running \u00b7 illustration \u00b7 ' + String(Math.floor(secs / 60)).padStart(2, '0') + ':' + String(secs % 60).padStart(2, '0');
           tagEl.classList.add('is-run');
         } else { tagEl.textContent = 'Illustration'; tagEl.classList.remove('is-run'); }
       }

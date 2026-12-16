@@ -15,7 +15,7 @@ js/footer-interactive.js
 js/vendor/              three.min.js, gsap.min.js, ScrollTrigger.min.js, lenis.min.js
 js/step2.js  js/step3.js  js/hero-earth.js  js/app.js
 js/earth-share.js  js/cursor.js  js/wk-page.js
-js/property.js          walkthrough (renders, 360° view, plan overlay) + floor plate
+js/property.js          depth walkthrough (WebGL), Look around, plan overlay + floor plate
 js/rag-fx.js            "How an answer is made": pinned story, constellation, 3 sample questions
 js/method-fx.js         08 Method: five-act scroll stage (tangle → running system)
 js/start-fx.js          09 Start: live WhatsApp preview, copy buttons, background field
@@ -24,7 +24,7 @@ js/failsafe.js
 assets/fonts/           woff2 fonts
 assets/img/             logo, favicon, Systems images, Work covers
 assets/textures/        Earth textures (webp)
-assets/property/renders/ path-traced renders (5 stops, 360° panorama, gallery), WebP in several sizes
+assets/property/renders/ property images (AI-assisted), plan render, depth maps; WebP in several sizes
 .htaccess               optional MIME types for older Apache/cPanel servers
 .nojekyll               lets GitHub Pages serve the folder as-is
 ```
@@ -71,3 +71,8 @@ Then open the address the command prints (for the Python command, `http://localh
 - To change the WhatsApp number used by the new sections, search for `919513578910` in `index.html`, `js/step2.js`, `js/step3.js` and `js/property.js`. The Start preview builds the same text as `body()` in `js/step3.js`; if you change one wording, change the other (`bodyHTML()` in `js/start-fx.js`).
 - The sample questions in "How an answer is made" are `PRESETS` in `js/rag-fx.js` (synthetic NovaSmile data).
 - The 3D Property section and the Real Estate scenario use placeholder data: units, areas and the project name are illustrative. Edit `UNITS` and `SPOTS` in `js/property.js`, `PRESETS` in `js/property-lab.js` and `D_*` in `js/step2.js`. The renders were made offline with a small path tracer; swap them for your own project's renders by keeping the same file names and sizes. "Velora Residences" is an invented sample project.
+
+### 3D Property walkthrough
+- The walkthrough moves a camera through the AI images in `assets/property/renders/` in this order: tower at dusk, cut-away, living room, dining & kitchen, kitchen, floor plan, master bedroom, balcony. The route (`SHOTS`) and the Look-around hotspots (`LOOK_SPOTS`, positions as fractions of the living-room image) are at the top of the walkthrough block in `js/property.js`.
+- Each image has a hand-made depth map, `depth-<image>.webp` (white = near, black = far). If you replace an image with a different composition, replace its depth map too, or delete it and the image will move flat.
+- **Full 360°:** make a 2:1 equirectangular panorama of the living room (for example in Gemini), save it as `assets/property/renders/pano-4096.webp` plus a 2048 px copy `pano-2048.webp`, then set `PANO_360 = true` in `js/property.js`. "Look around" then turns all the way round.

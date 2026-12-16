@@ -28,10 +28,11 @@
   function q(sel, ctx) { return (ctx || doc).querySelector(sel); }
   function qa(sel, ctx) { return Array.prototype.slice.call((ctx || doc).querySelectorAll(sel)); }
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+  function seg(x, a, b) { return clamp((x - a) / (b - a), 0, 1); }
   function smooth(a, b, x) { var t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }
   function waLink(text) { return 'https://wa.me/' + WA + '?text=' + encodeURIComponent(text); }
 
-  var ROOMS = ['Entrance', 'Living & kitchen', 'Floor plan', 'Cut-away', 'Tower overview'];
+  var ROOMS = ['Tower at dusk', 'Living room', 'Floor plan', 'Master bedroom', 'Balcony'];  /* used only without WebGL */
   /* slow camera move per render: [scale from, scale to, x pan %, y pan %] */
   var MOVES = [[1.02, 1.09, -1.2, 0.4], [1.02, 1.08, 1.0, 0.2], [1.0, 1.035, 0, 0], [1.02, 1.08, -0.8, 0.6], [1.02, 1.07, 0.6, -0.4]];
 
@@ -56,15 +57,6 @@
     ['Master bedroom', -6, -1, -4.5, 0], ['Bedroom 2', -1, 3, -4.5, 0], ['Bedroom 3', 3, 6, -4.5, 0],
     ['Living & dining', -6, 1.5, 0, 4.5], ['Kitchen', 1.5, 6, 1.8, 4.5], ['Bath', 4, 6, 0, 1.8],
     ['Balcony', -6, 1.5, 4.5, 6.2]
-  ];
-
-  /* ---- 360: the panorama was rendered from (−2.4, 1.55, 2.3); hotspots are
-     points in the same room, so their direction is exact ---- */
-  var PANO_AT = [-2.4, 1.55, 2.3];
-  var SPOTS = [
-    { p: [3.05, 0.95, 2.85], t: 'Italian marble island', d: 'Book-matched marble top, seats three, brass pendants above.' },
-    { p: [-2.3, 1.2, 5.6], t: '7.5 m wide balcony', d: 'Full-height sliding glazing opens the living room to the balcony and the sunset.' },
-    { p: [-3.4, 0.05, 1.4], t: 'Engineered oak floor', d: 'Wide-plank oak through the living room and bedrooms; Italian marble in the kitchen.' }
   ];
 
   function init() {
@@ -125,10 +117,9 @@
         if (k === i) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
       });
       frames.forEach(function (f, k) { f.classList.toggle('is-on', k === i); });
-      if (roomEl) roomEl.textContent = ROOMS[i] || '';
+      if (roomEl && !walk.ok) roomEl.textContent = ROOMS[i] || '';
       if (idxEl) idxEl.textContent = '0' + (i + 1);
-      if (btn360) btn360.hidden = i !== 1;
-      if (i !== 1 && pano.open) closePano();
+      if (i !== 1 && look.open) closeLook();
     }
 
     /* crossfade + push-in. Each frame sits above the previous one; the next
@@ -160,148 +151,345 @@
       });
     });
 
-    /* ============================================================ 360 */
-    var panoWrap = q('[data-prop-pano]', section), panoCanvas = q('[data-prop-pano-canvas]', section);
-    var spotsWrap = q('[data-prop-spots]', section), panoClose = q('[data-prop-pano-close]', section), panoHint = q('[data-prop-pano-hint]', section);
-    var pano = { open: false, gl: null, yaw: Math.PI / 2 + 0.25, pitch: -0.06, uyaw: 0, upitch: 0, dirty: true, flat: false, gyro: null, spots: [] };
-    var THREE = window.THREE;
-
+    /* ====================================================== WALKTHROUGH
+       One WebGL canvas walks a camera through the AI images. Each image has
+       a hand-authored depth map (assets/property/renders/depth-*.webp; white
+       = near), so as the camera dollies, pans and pushes, near things move
+       more than far ones. Between rooms the camera pushes toward a doorway or
+       point of interest and the next room settles in from the same point.
+       The plan stop is the HTML frame underneath (with its SVG overlay): the
+       canvas simply fades away there. No WebGL / reduced motion: the frames
+       crossfade as before and "Look around" is not offered. */
     function webglOK() {
       try { var c = doc.createElement('canvas'); return !!(window.WebGLRenderingContext && (c.getContext('webgl2') || c.getContext('webgl'))); }
       catch (e) { return false; }
     }
-    function panoSrc() { return R + 'pano-' + (window.innerWidth < 900 || (navigator.deviceMemory || 4) <= 4 ? 2048 : 4096) + '.webp'; }
+    var walkCanvas = q('[data-prop-walk]', section);
+    var lookWrap = q('[data-prop-look]', section), spotsWrap = q('[data-prop-spots]', section);
+    var lookClose = q('[data-prop-pano-close]', section), lookHint = q('[data-prop-pano-hint]', section);
+    var small = window.innerWidth <= 900 || (navigator.deviceMemory || 8) <= 4;
+    var SHOTS = [
+      { img: 'stop-4', name: 'Tower at dusk', rest: 0.0, exit: [0.53, 0.2], entry: [0.5, 0.5], drift: [0.01, -0.006] },
+      { img: 'stop-3', name: 'Cut-away', rest: 0.55, exit: [0.4, 0.42], entry: [0.5, 0.32], drift: [-0.008, 0.004] },
+      { img: 'stop-0', name: 'Living room', rest: 1.0, exit: [0.34, 0.47], entry: [0.55, 0.5], drift: [0.012, 0] },
+      { img: 'stop-1', name: 'Dining & kitchen', rest: 1.35, exit: [0.52, 0.57], entry: [0.4, 0.5], drift: [0.008, 0.004] },
+      { img: 'kitchen', name: 'Kitchen', rest: 1.7, exit: [0.55, 0.55], entry: [0.45, 0.6], drift: [0.01, -0.004] },
+      { plan: true, name: 'Floor plan', rest: 2.0 },
+      { img: 'bed', name: 'Master bedroom', rest: 3.0, exit: [0.72, 0.3], entry: [0.45, 0.6], drift: [-0.01, 0.004] },
+      { img: 'balcony', name: 'Balcony', rest: 3.62, exit: [0.4, 0.4], entry: [0.62, 0.45], drift: [-0.014, 0.003] }
+    ];
+    /* Look around: image-space points in the living room photo (stop-0) */
+    var LOOK_SPOTS = [
+      { u: 0.36, v: 0.515, d: 0.22, t: 'Italian marble island', x: 'Book-matched marble top, seats three, brass pendants above.' },
+      { u: 0.86, v: 0.68, d: 0.5, t: '7.5 m wide balcony', x: 'Full-height sliding glazing opens the living room to the balcony and the city.' },
+      { u: 0.13, v: 0.75, d: 0.8, t: 'Engineered oak floor', x: 'Wide-plank oak through the living room and bedrooms; marble in the kitchen.' }
+    ];
+    /* Full 360: add a 2:1 equirectangular panorama of the living room as
+       assets/property/renders/pano-4096.webp (and pano-2048.webp for phones),
+       then set PANO_360 = true. "Look around" then turns all the way round. */
+    var PANO_360 = false;
+    var walk = { ok: false, gl: null, w: 0, h: 0, time: 0, mx: 0, my: 0, tmx: 0, tmy: 0, shot: -1, alpha: 0 };
+    var look = { open: false, yaw: 0, pitch: 0, ty: 0, tp: 0, drag: null, gyro: null, spots: [] };
 
-    function buildPano() {
-      if (pano.gl || pano.flat) return;
-      if (!THREE || !webglOK()) { pano.flat = true; panoWrap.classList.add('is-flat'); panoWrap.style.backgroundImage = 'url(' + panoSrc() + ')'; return; }
-      var renderer;
-      try { renderer = new THREE.WebGLRenderer({ canvas: panoCanvas, antialias: true, alpha: false, powerPreference: 'low-power' }); }
-      catch (e) { pano.flat = true; panoWrap.classList.add('is-flat'); panoWrap.style.backgroundImage = 'url(' + panoSrc() + ')'; return; }
-      renderer.outputEncoding = THREE.sRGBEncoding;
-      var scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(72, 1, 0.1, 100);
-      var geo = new THREE.SphereGeometry(50, 64, 40); geo.scale(-1, 1, 1);
-      var mat = new THREE.MeshBasicMaterial({ color: 0x111111 });
-      var sphere = new THREE.Mesh(geo, mat);
-      sphere.rotation.y = -Math.PI / 2;              /* match the renderer's equirect layout */
-      scene.add(sphere);
-      panoWrap.classList.add('is-loading');
-      new THREE.TextureLoader().load(panoSrc(), function (tx) {
-        tx.encoding = THREE.sRGBEncoding;
-        tx.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
-        mat.map = tx; mat.color.set(0xffffff); mat.needsUpdate = true;
-        panoWrap.classList.remove('is-loading');
-        pano.dirty = true;
-      }, undefined, function () {
-        pano.flat = true; panoWrap.classList.add('is-flat'); panoWrap.style.backgroundImage = 'url(' + R + 'stop-1-1400.webp)';
-      });
-      pano.gl = { renderer: renderer, scene: scene, cam: cam, w: 0, h: 0 };
-      /* hotspots */
-      SPOTS.forEach(function (s, i) {
-        var d = [s.p[0] - PANO_AT[0], s.p[1] - PANO_AT[1], s.p[2] - PANO_AT[2]], L = Math.hypot(d[0], d[1], d[2]);
+    function initWalk() {
+      if (!walkCanvas || reduced || !webglOK()) return;
+      var gl;
+      try { gl = walkCanvas.getContext('webgl', { antialias: false, alpha: false, powerPreference: 'high-performance', preserveDrawingBuffer: false }); } catch (e) { gl = null; }
+      if (!gl) return;
+      var VS = 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
+      var FS = [
+        'precision mediump float;',
+        'uniform sampler2D uA,uDA,uB,uDB;uniform vec2 uRes,uFit;uniform vec4 uCamA,uCamB;uniform vec2 uOffA,uOffB;',
+        'uniform float uMix,uBlur,uHasB,uPano;uniform vec3 uLook;',
+        'vec2 warp(vec2 p,vec4 c,vec2 o,sampler2D D){vec2 q=c.xy+p/c.z;',
+        ' for(int i=0;i<3;i++){float d=texture2D(D,clamp(q,.001,.999)).r-.5;q=c.xy+p/(c.z*(1.+c.w*d))-o*d;}',
+        ' return clamp(q,vec2(.002),vec2(.998));}',
+        'vec3 shade(sampler2D T,vec2 q,vec2 f,float b){vec3 c=texture2D(T,q).rgb;',
+        ' if(b>.002){vec2 r=(q-f)*b;c+=texture2D(T,q-r*.25).rgb+texture2D(T,q-r*.5).rgb+texture2D(T,q-r*.75).rgb+texture2D(T,q-r).rgb;c/=5.;}',
+        ' return c;}',
+        'void main(){vec2 uv=gl_FragCoord.xy/uRes;uv.y=1.-uv.y;vec2 p=(uv-.5)*uFit;',
+        ' if(uPano>.5){vec2 s=(uv-.5)*vec2(uRes.x/uRes.y,1.)*uLook.z;vec3 d=normalize(vec3(s.x,-s.y,-1.));',
+        '  float cp=cos(uLook.y),sp=sin(uLook.y);d=vec3(d.x,d.y*cp-d.z*sp,d.y*sp+d.z*cp);',
+        '  float cy=cos(uLook.x),sy=sin(uLook.x);d=vec3(d.x*cy-d.z*sy,d.y,d.x*sy+d.z*cy);',
+        '  vec2 e=vec2(atan(d.x,-d.z)/6.2831853+.5,acos(clamp(d.y,-1.,1.))/3.1415927);gl_FragColor=vec4(texture2D(uA,e).rgb,1.);return;}',
+        ' vec3 col=shade(uA,warp(p,uCamA,uOffA,uDA),uCamA.xy,uBlur*(1.-uMix));',
+        ' if(uHasB>.5){vec3 cb=shade(uB,warp(p,uCamB,uOffB,uDB),uCamB.xy,uBlur*uMix);',
+        '  float r=length((uv-.5)*vec2(uRes.x/uRes.y,1.));float m=clamp(uMix*1.9-r*.75,0.,1.);m=mix(m*m*(3.-2.*m),uMix,.55);col=mix(col,cb,m);}',
+        ' float v=length((uv-.5)*vec2(1.,.8));col*=mix(1.,.82,smoothstep(.35,.85,v));',
+        ' gl_FragColor=vec4(col,1.);}'
+      ].join('\n');
+      function sh(t, src) { var s = gl.createShader(t); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; }
+      var prog;
+      try {
+        prog = gl.createProgram();
+        gl.attachShader(prog, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FS));
+        gl.linkProgram(prog);
+        if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error('link');
+      } catch (e) { return; }
+      gl.useProgram(prog);
+      var buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+      var aLoc = gl.getAttribLocation(prog, 'a'); gl.enableVertexAttribArray(aLoc); gl.vertexAttribPointer(aLoc, 2, gl.FLOAT, false, 0, 0);
+      var U = {};
+      ['uA', 'uDA', 'uB', 'uDB', 'uRes', 'uFit', 'uCamA', 'uCamB', 'uOffA', 'uOffB', 'uMix', 'uBlur', 'uHasB', 'uPano', 'uLook'].forEach(function (n) { U[n] = gl.getUniformLocation(prog, n); });
+      gl.uniform1i(U.uA, 0); gl.uniform1i(U.uDA, 1); gl.uniform1i(U.uB, 2); gl.uniform1i(U.uDB, 3);
+      gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
+      walk.gl = gl; walk.U = U;
+      walk.blank = tex(null);
+      SHOTS.forEach(function (s) { s.ready = false; });
+      walk.ok = true;
+      view.classList.add('is-walk');
+      /* load the first rooms first, the rest after */
+      [0, 1, 2, 3, 4, 6, 7].forEach(function (i, k) { setTimeout(function () { loadShot(i); }, k < 3 ? 0 : 400 + k * 120); });
+      walkCanvas.addEventListener('webglcontextlost', function (e) { e.preventDefault(); walk.ok = false; view.classList.remove('is-walk'); paintFrames(true); });
+    }
+    function tex(img) {
+      var gl = walk.gl, t = gl.createTexture();
+      gl.bindTexture(gl.TEXTURE_2D, t);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      if (img) gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, img);
+      else gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, 1, 1, 0, gl.RGB, gl.UNSIGNED_BYTE, new Uint8Array([20, 17, 14]));
+      return t;
+    }
+    function loadShot(i) {
+      var s = SHOTS[i];
+      if (s.plan || s.loading) return;
+      s.loading = true;
+      var stop = /^stop-/.test(s.img);
+      var size = stop ? (small ? 800 : 1400) : (small ? 900 : 1800);
+      var im = new Image(), dm = new Image(), n = 0;
+      im.decoding = 'async'; dm.decoding = 'async';
+      function done() {
+        if (++n < 2 || !walk.gl) return;
+        s.tex = tex(im); s.dtex = tex(dm); s.ready = true;
+      }
+      im.onload = done; dm.onload = done;
+      im.src = R + s.img + '-' + size + '.webp';
+      dm.src = R + 'depth-' + s.img + '.webp';
+    }
+    function sizeWalk() {
+      var w = view.clientWidth || 1, h = view.clientHeight || 1;
+      var dpr = Math.min(window.devicePixelRatio || 1, small ? 1.25 : 1.5);
+      var W = Math.round(w * dpr), H = Math.round(h * dpr);
+      if (W === walk.w && H === walk.h) return;
+      walk.w = W; walk.h = H; walk.cw = w; walk.ch = h;
+      walkCanvas.width = W; walkCanvas.height = H;
+      walk.gl.viewport(0, 0, W, H);
+    }
+    function fitVec() { var a = (walk.cw || 1) / (walk.ch || 1), ia = 1.6; return a > ia ? [1, ia / a] : [a / ia, 1]; }
+
+    /* camera for one shot. phase < 0: arriving (−1 = fully pushed in at its
+       entry point); 0: at rest; > 0: leaving (1 = pushed in at its exit). */
+    var Z0 = 1.07;
+    function shotCam(s, phase, local) {
+      var e, c = [0.5, 0.5], z = Z0, k = 0.03, o = [0, 0];
+      if (phase > 0) { e = phase * phase * (3 - 2 * phase); z = Z0 + (1.62 - Z0) * e * e; c = [0.5 + (s.exit[0] - 0.5) * e, 0.5 + (s.exit[1] - 0.5) * e]; k = 0.03 + 0.22 * e; }
+      else if (phase < 0) { e = -phase; e = e * e * (3 - 2 * e); z = Z0 + (1.5 - Z0) * e; c = [0.5 + (s.entry[0] - 0.5) * e, 0.5 + (s.entry[1] - 0.5) * e]; k = 0.03 + 0.18 * e; }
+      /* a slow move through the room while it is on screen */
+      o[0] = s.drift[0] * local * 2.2; o[1] = s.drift[1] * local * 2.2;
+      c[0] += s.drift[0] * local * 0.9; c[1] += s.drift[1] * local * 0.9;
+      /* idle drift + pointer parallax */
+      var t = walk.time;
+      o[0] += Math.sin(t * 0.23) * 0.006 + walk.mx * 0.014;
+      o[1] += Math.cos(t * 0.19) * 0.004 + walk.my * 0.01;
+      z *= 1 + Math.sin(t * 0.15) * 0.006;
+      return { c: c, z: z, k: k, o: o };
+    }
+    function routeAt(t) {
+      /* find the shots around t */
+      var n = SHOTS.length, i = 0;
+      while (i < n - 1 && t >= SHOTS[i + 1].rest) i++;
+      var A = SHOTS[i], B = SHOTS[i + 1] || null;
+      if (!B) return { a: i, b: -1, s: 0, mix: 0, localA: clamp(t - A.rest, 0, 0.4) };
+      var span = B.rest - A.rest, s = clamp((t - A.rest) / span, 0, 1);
+      return { a: i, b: i + 1, s: s, mix: smooth(0.47, 0.62, s), localA: s * span, localB: (s - 1) * span };
+    }
+    function drawWalk(t, dt) {
+      if (!walk.ok || !visible) return;
+      walk.time += dt || 0.016;
+      walk.mx += (walk.tmx - walk.mx) * Math.min(1, (dt || 0.016) * 2.5);
+      walk.my += (walk.tmy - walk.my) * Math.min(1, (dt || 0.016) * 2.5);
+      sizeWalk();
+      var r = routeAt(t), A = SHOTS[r.a], B = r.b >= 0 ? SHOTS[r.b] : null;
+      /* phases: leave A over s 0.22..0.66, arrive into B over 0.42..1 */
+      var pa = r.b < 0 ? 0 : seg(r.s, 0.22, 0.66), pb = r.b < 0 ? 0 : -(1 - seg(r.s, 0.42, 0.98));
+      var showA = A, showB = B, mix = r.mix, planW = 0;
+      if (A.plan) { planW = 1 - r.mix; showA = B; showB = null; mix = 0; pa = pb; pb = 0; }
+      else if (B && B.plan) { planW = r.mix; showB = null; mix = 0; }
+      if (showB && mix < 0.001 && r.s < 0.5) { showB = null; mix = 0; }
+      if (!showA || !showA.ready || (showB && !showB.ready)) {
+        walkCanvas.style.opacity = '0';
+        view.classList.remove('is-walk-on');
+        return;
+      }
+      var gl = walk.gl, U = walk.U;
+      var ca, cb = null, L = SHOTS[2];
+      if (look.open && ((showA === L && mix < 0.5) || (showB === L && mix >= 0.5))) {
+        /* looking around: the living room alone, steered by the visitor */
+        showA = L; showB = null; mix = 0;
+        if (PANO_360 && walk.pano) {
+          gl.uniform2f(U.uRes, walk.w, walk.h);
+          gl.uniform1f(U.uPano, 1);
+          gl.uniform3f(U.uLook, look.yaw * Math.PI, look.pitch * 0.6, Math.tan(0.62));
+          gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, walk.pano);
+          gl.drawArrays(gl.TRIANGLES, 0, 3);
+          walkCanvas.style.opacity = '1';
+          look.spots.forEach(function (o) { o.el.style.display = 'none'; });
+          return;
+        }
+        ca = { c: [0.5 + look.yaw * 0.075, 0.5 + look.pitch * 0.05], z: 1.2, k: 0.04, o: [look.yaw * 0.03, look.pitch * 0.018] };
+      } else {
+        ca = shotCam(showA, pa, A.plan ? r.localB : r.localA);
+        cb = showB ? shotCam(showB, pb, r.localB) : null;
+      }
+      var fit = fitVec();
+      gl.uniform2f(U.uRes, walk.w, walk.h);
+      gl.uniform2f(U.uFit, fit[0], fit[1]);
+      gl.uniform4f(U.uCamA, ca.c[0], ca.c[1], ca.z, ca.k);
+      gl.uniform2f(U.uOffA, ca.o[0], ca.o[1]);
+      gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, showA.tex);
+      gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, showA.dtex);
+      if (cb) {
+        gl.uniform4f(U.uCamB, cb.c[0], cb.c[1], cb.z, cb.k);
+        gl.uniform2f(U.uOffB, cb.o[0], cb.o[1]);
+        gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, showB.tex);
+        gl.activeTexture(gl.TEXTURE3); gl.bindTexture(gl.TEXTURE_2D, showB.dtex);
+      } else {
+        gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, walk.blank);
+        gl.activeTexture(gl.TEXTURE3); gl.bindTexture(gl.TEXTURE_2D, walk.blank);
+      }
+      gl.uniform1f(U.uPano, 0);
+      gl.uniform1f(U.uMix, mix);
+      gl.uniform1f(U.uHasB, cb ? 1 : 0);
+      var blur = cb && r.b >= 0 ? Math.pow(Math.sin(clamp((r.s - 0.36) / 0.38, 0, 1) * Math.PI), 2) * (small ? 0.03 : 0.045) : 0;
+      gl.uniform1f(U.uBlur, blur);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+      walkCanvas.style.opacity = (1 - planW).toFixed(3);
+      view.classList.add('is-walk-on');
+      /* HUD names the room on screen */
+      var shotNow = (r.b >= 0 && r.mix > 0.5) ? SHOTS[r.b] : SHOTS[r.a];
+      if (roomEl && shotNow !== walk.shotNow) { walk.shotNow = shotNow; roomEl.textContent = shotNow.name; }
+      if (look.open) placeSpots(ca);
+      /* "Look around" only while the living room is settled on screen */
+      if (btn360) {
+        var canLook = active === 1 && Math.abs(t - SHOTS[2].rest) < 0.14;
+        if (btn360.hidden === canLook) btn360.hidden = !canLook;
+        if (!canLook && look.open && Math.abs(t - SHOTS[2].rest) > 0.2) closeLook();
+      }
+    }
+
+    /* ---------------------------------------------------- LOOK AROUND */
+    function buildSpots() {
+      if (look.spots.length) return;
+      LOOK_SPOTS.forEach(function (s) {
         var b = doc.createElement('button');
         b.type = 'button'; b.className = 'prop-spot';
         b.setAttribute('aria-expanded', 'false');
         b.innerHTML = '<i aria-hidden="true"></i><span class="prop-spot__t"></span><span class="prop-spot__d"></span>';
         b.querySelector('.prop-spot__t').textContent = s.t;
-        b.querySelector('.prop-spot__d').textContent = s.d;
+        b.querySelector('.prop-spot__d').textContent = s.x;
         b.addEventListener('click', function (e) {
           e.stopPropagation();
           var on = !b.classList.contains('is-open');
-          pano.spots.forEach(function (o) { o.el.classList.remove('is-open'); o.el.setAttribute('aria-expanded', 'false'); });
+          look.spots.forEach(function (o) { o.el.classList.remove('is-open'); o.el.setAttribute('aria-expanded', 'false'); });
           b.classList.toggle('is-open', on); b.setAttribute('aria-expanded', on ? 'true' : 'false');
         });
         spotsWrap.appendChild(b);
-        pano.spots.push({ el: b, v: new THREE.Vector3(d[0] / L * 10, d[1] / L * 10, d[2] / L * 10) });
+        look.spots.push({ el: b, s: s });
       });
     }
-    function sizePano() {
-      var g = pano.gl; if (!g) return;
-      var w = panoWrap.clientWidth || 1, h = panoWrap.clientHeight || 1;
-      if (w === g.w && h === g.h) return;
-      g.w = w; g.h = h;
-      g.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, (window.matchMedia && matchMedia('(pointer: coarse)').matches) ? 1.5 : 1.75));
-      g.renderer.setSize(w, h, false);
-      g.cam.aspect = w / h; g.cam.fov = w / h < 1 ? 84 : 72; g.cam.updateProjectionMatrix();
-      pano.dirty = true;
-    }
-    var tmpV = THREE ? new THREE.Vector3() : null;
-    function drawPano() {
-      var g = pano.gl; if (!g || !pano.open) return;
-      sizePano();
-      var scrollPan = reduced ? 0 : (cur - 1) * 0.9;
-      var yaw = pano.yaw + pano.uyaw + scrollPan + (pano.gyro ? pano.gyro.yaw : 0);
-      var pitch = clamp(pano.pitch + pano.upitch + (pano.gyro ? pano.gyro.pitch : 0), -1.2, 1.2);
-      var cp = Math.cos(pitch);
-      g.cam.position.set(0, 0, 0);
-      g.cam.lookAt(Math.sin(yaw) * cp, Math.sin(pitch), -Math.cos(yaw) * cp);
-      g.renderer.render(g.scene, g.cam);
-      g.cam.updateMatrixWorld();
-      pano.spots.forEach(function (s) {
-        tmpV.copy(s.v).project(g.cam);
-        var vis = tmpV.z < 1 && Math.abs(tmpV.x) < 1.05 && Math.abs(tmpV.y) < 1.05;
-        s.el.style.display = vis ? '' : 'none';
-        if (vis) s.el.style.transform = 'translate(' + ((tmpV.x * 0.5 + 0.5) * g.w).toFixed(1) + 'px,' + ((-tmpV.y * 0.5 + 0.5) * g.h).toFixed(1) + 'px)';
+    function placeSpots(cam) {
+      var fit = fitVec(), w = walk.cw, h = walk.ch;
+      look.spots.forEach(function (o) {
+        var s = o.s, d = s.d - 0.5;
+        /* invert q = c + p/(z(1+k d)) - o d  →  p = (q - c + o d) z (1+k d) */
+        var px = (s.u - cam.c[0] + cam.o[0] * d) * cam.z * (1 + cam.k * d) / fit[0] + 0.5;
+        var py = (s.v - cam.c[1] + cam.o[1] * d) * cam.z * (1 + cam.k * d) / fit[1] + 0.5;
+        var vis = px > 0.03 && px < 0.97 && py > 0.08 && py < 0.9;
+        o.el.style.display = vis ? '' : 'none';
+        if (vis) o.el.style.transform = 'translate(' + (px * w).toFixed(1) + 'px,' + (py * h).toFixed(1) + 'px)';
       });
     }
-    function openPano() {
-      if (pano.open) return;
-      pano.open = true;
-      panoWrap.hidden = false; view.classList.add('is-pano');
+    function openLook() {
+      if (look.open || !walk.ok) return;
+      look.open = true; buildSpots();
+      if (PANO_360 && !walk.pano && !walk.panoLoading) {
+        walk.panoLoading = true;
+        var pim = new Image();
+        pim.onload = function () { walk.pano = tex(pim); };
+        pim.src = R + 'pano-' + (small ? 2048 : 4096) + '.webp';
+      }
+      lookWrap.hidden = false; view.classList.add('is-look');
       if (btn360) btn360.setAttribute('aria-expanded', 'true');
-      buildPano(); sizePano(); pano.dirty = true;
-      /* gyro on phones: iOS asks for permission inside this tap */
       var DOE = window.DeviceOrientationEvent;
       var coarse = window.matchMedia && matchMedia('(pointer: coarse)').matches;
-      if (coarse && DOE && !pano.gyroBound) {
+      if (coarse && DOE && !look.gyroBound) {
         var bind = function () {
-          pano.gyroBound = true;
+          look.gyroBound = true;
           var base = null;
           window.addEventListener('deviceorientation', function (e) {
-            if (!pano.open || e.alpha == null) return;
-            if (!base) base = { a: e.alpha, b: e.beta };
-            pano.gyro = { yaw: -((e.alpha - base.a) * Math.PI / 180), pitch: clamp((e.beta - base.b) * Math.PI / 180, -0.9, 0.9) * 0.6 };
-            pano.dirty = true;
+            if (!look.open || e.gamma == null) return;
+            if (!base) base = { g: e.gamma, b: e.beta };
+            look.ty = clamp((e.gamma - base.g) / 20, -1, 1);
+            look.tp = clamp((e.beta - base.b) / 16, -1, 1);
           }, { passive: true });
         };
         if (typeof DOE.requestPermission === 'function') DOE.requestPermission().then(function (s) { if (s === 'granted') bind(); }).catch(function () {});
         else bind();
       }
-      setTimeout(function () { if (panoClose) panoClose.focus({ preventScroll: true }); }, 50);
+      setTimeout(function () { if (lookClose) lookClose.focus({ preventScroll: true }); }, 50);
     }
-    function closePano() {
-      if (!pano.open) return;
-      pano.open = false;
-      panoWrap.hidden = true; view.classList.remove('is-pano');
-      if (btn360) { btn360.setAttribute('aria-expanded', 'false'); }
+    function closeLook() {
+      if (!look.open) return;
+      look.open = false; look.ty = 0; look.tp = 0;
+      lookWrap.hidden = true; view.classList.remove('is-look');
+      if (btn360) btn360.setAttribute('aria-expanded', 'false');
     }
-    if (btn360) btn360.addEventListener('click', openPano);
-    if (panoClose) panoClose.addEventListener('click', function () { closePano(); if (btn360) btn360.focus({ preventScroll: true }); });
-    panoWrap.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape') { closePano(); if (btn360) btn360.focus({ preventScroll: true }); }
-      var k = { ArrowLeft: -0.12, ArrowRight: 0.12 }[e.key];
-      if (k && e.target === panoWrap) { pano.uyaw += k; pano.dirty = true; e.preventDefault(); }
-    });
-    /* drag to look around (mouse, pen and touch) */
-    var drag = null;
-    panoWrap.addEventListener('pointerdown', function (e) {
-      if (e.target.closest('.prop-spot,.prop-pano__close')) return;
-      drag = { x: e.clientX, y: e.clientY, yaw: pano.uyaw, pitch: pano.upitch, id: e.pointerId };
-      try { panoWrap.setPointerCapture(e.pointerId); } catch (err) { /* ignore */ }
-      panoWrap.classList.add('is-drag');
-      if (panoHint) panoHint.classList.add('is-gone');
-    });
-    panoWrap.addEventListener('pointermove', function (e) {
-      if (!drag || e.pointerId !== drag.id) return;
-      var k = 2.2 / Math.max(300, panoWrap.clientWidth);
-      if (pano.flat) { panoWrap.style.backgroundPositionX = ((drag.yaw - (e.clientX - drag.x) * k) * 100).toFixed(1) + 'px'; }
-      pano.uyaw = drag.yaw - (e.clientX - drag.x) * k;
-      pano.upitch = clamp(drag.pitch + (e.clientY - drag.y) * k, -1, 1);
-      pano.dirty = true;
-    });
-    function endDrag() { drag = null; panoWrap.classList.remove('is-drag'); }
-    panoWrap.addEventListener('pointerup', endDrag);
-    panoWrap.addEventListener('pointercancel', endDrag);
+    if (btn360) btn360.addEventListener('click', openLook);
+    if (lookClose) lookClose.addEventListener('click', function () { closeLook(); if (btn360) btn360.focus({ preventScroll: true }); });
+    if (lookWrap) {
+      lookWrap.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') { closeLook(); if (btn360) btn360.focus({ preventScroll: true }); return; }
+        var k = { ArrowLeft: [-0.25, 0], ArrowRight: [0.25, 0], ArrowUp: [0, -0.25], ArrowDown: [0, 0.25] }[e.key];
+        if (k) { look.ty = clamp(look.ty + k[0], -1, 1); look.tp = clamp(look.tp + k[1], -1, 1); e.preventDefault(); }
+      });
+      lookWrap.addEventListener('pointerdown', function (e) {
+        if (e.target.closest('.prop-spot,.prop-pano__close')) return;
+        look.drag = { x: e.clientX, y: e.clientY, ty: look.ty, tp: look.tp, id: e.pointerId };
+        try { lookWrap.setPointerCapture(e.pointerId); } catch (err) { /* ignore */ }
+        lookWrap.classList.add('is-drag');
+        if (lookHint) lookHint.classList.add('is-gone');
+      });
+      lookWrap.addEventListener('pointermove', function (e) {
+        var d = look.drag; if (!d || e.pointerId !== d.id) return;
+        var k = 2.4 / Math.max(300, lookWrap.clientWidth);
+        look.ty = PANO_360 ? d.ty - (e.clientX - d.x) * k * 0.5 : clamp(d.ty - (e.clientX - d.x) * k, -1, 1);
+        look.tp = clamp(d.tp - (e.clientY - d.y) * k, -1, 1);
+      });
+      var endLook = function () { look.drag = null; lookWrap.classList.remove('is-drag'); };
+      lookWrap.addEventListener('pointerup', endLook);
+      lookWrap.addEventListener('pointercancel', endLook);
+    }
+    function stepLook(dt) {
+      if (!look.open) return;
+      /* ease back toward centre when nothing is holding it */
+      if (!look.drag && !look.gyroBound && !PANO_360) { look.ty *= Math.pow(0.35, dt); look.tp *= Math.pow(0.35, dt); }
+      var k = Math.min(1, dt * 7);
+      look.yaw += (look.ty - look.yaw) * k; look.pitch += (look.tp - look.pitch) * k;
+    }
+    if (view && !reduced) {
+      view.addEventListener('pointermove', function (e) {
+        if (look.open || (e.pointerType && e.pointerType !== 'mouse')) return;
+        var r = view.getBoundingClientRect();
+        walk.tmx = clamp((e.clientX - r.left) / r.width - 0.5, -0.5, 0.5);
+        walk.tmy = clamp((e.clientY - r.top) / r.height - 0.5, -0.5, 0.5);
+      }, { passive: true });
+      view.addEventListener('pointerleave', function () { walk.tmx = 0; walk.tmy = 0; });
+    }
+    initWalk();
 
     /* ======================================================= PLAN OVERLAY */
     var planfx = q('[data-prop-planfx]', section);
@@ -367,7 +555,7 @@
     /* ====================================================== FRAME LOOP */
     if (show) {
       measure();
-      window.addEventListener('resize', function () { measure(); pano.dirty = true; }, { passive: true });
+      window.addEventListener('resize', function () { measure(); }, { passive: true });
       if (S && S.ScrollTrigger && S.ScrollTrigger.addEventListener) S.ScrollTrigger.addEventListener('refresh', measure);
       window.addEventListener('load', measure);
       if ('IntersectionObserver' in window) {
@@ -376,7 +564,6 @@
         }, { rootMargin: '120px 0px' }).observe(show);
       } else visible = true;
 
-      var lastPanoKey = '';
       var frame = function (dt) {
         if (!visible) return;
         target = readTarget();
@@ -385,10 +572,8 @@
         if (Math.abs(target - cur) < 0.0005) cur = target;
         setActive(clamp(Math.round(target), 0, steps.length - 1));
         paintFrames(false);
-        if (pano.open && pano.gl) {
-          var key = [cur.toFixed(3), pano.uyaw.toFixed(4), pano.upitch.toFixed(4), pano.gyro ? pano.gyro.yaw.toFixed(3) + pano.gyro.pitch.toFixed(3) : ''].join('|');
-          if (pano.dirty || key !== lastPanoKey) { pano.dirty = false; lastPanoKey = key; drawPano(); }
-        }
+        stepLook(dt || 0.016);
+        drawWalk(cur, dt || 0.016);
       };
       if (S && typeof S.raf === 'function') S.raf(frame);
       else { var last = 0; var loop = function (t) { frame(last ? (t - last) / 1000 : 0.016); last = t; requestAnimationFrame(loop); }; requestAnimationFrame(loop); }

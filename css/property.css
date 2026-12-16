@@ -606,3 +606,14 @@ html.reduced-motion .prop-step{opacity:1;transition:none;}
   /* keep the fixed rail clear of the walkthrough and the demo, like Lab and Work */
   .section--property .wrap{padding-right:calc(var(--pad-x) + 26px);}
 }
+
+/* ---- depth walkthrough (WebGL) + look around ---- */
+.prop-walk{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:1;opacity:0;pointer-events:none;}
+.prop-view.is-walk.is-walk-on .prop-frame:not([data-frame="2"]){opacity:0 !important;visibility:hidden !important;}
+.prop-look{position:absolute;inset:0;z-index:3;cursor:grab;touch-action:none;outline:none;}
+.prop-look[hidden]{display:none;}
+.prop-look.is-drag{cursor:grabbing;}
+.prop-look:focus-visible{box-shadow:inset 0 0 0 2px rgba(244,239,230,.7);}
+.prop-view.is-look .prop-360{display:none;}
+.prop-view.is-look::after{background:linear-gradient(180deg,rgba(6,4,3,.32) 0,transparent 18%,transparent 82%,rgba(6,4,3,.32) 100%);}
+.prop-360{z-index:2;}

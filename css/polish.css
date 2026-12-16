@@ -1,0 +1,70 @@
+/* =========================================================================
+   SPECTER AUTOMATIONS — polish.css
+   Site-wide refinements on top of main.css. The hero Earth, the Manifesto and
+   the footer globe are deliberately not touched by anything in this file.
+   ========================================================================= */
+
+/* one motion language */
+:root{--pg-ease:cubic-bezier(.16,1,.3,1);--pg-fast:.22s;--pg-mid:.45s;}
+
+/* ---- light that follows the cursor across cards (span injected by polish.js) */
+.pg-glow{position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;opacity:0;
+  background:radial-gradient(260px circle at var(--gx,50%) var(--gy,50%),color-mix(in srgb,var(--s-accent,#fff) 13%,transparent),transparent 70%);
+  transition:opacity .35s var(--pg-ease);}
+.pg-host{isolation:isolate;}
+.pg-host:hover > .pg-glow{opacity:1;}
+.pg-host.pg-lift{transition:transform var(--pg-mid) var(--pg-ease),box-shadow var(--pg-mid) var(--pg-ease),border-color var(--pg-fast);}
+.pg-host.pg-lift:hover{transform:translateY(-2px);box-shadow:0 22px 44px -30px rgba(0,0,0,.9);}
+@media (hover:none){.pg-glow{display:none;}.pg-host.pg-lift:hover{transform:none;}}
+
+/* ---- crisp, consistent focus rings (zero specificity: section rules win) */
+main section:not(#manifesto):not(.hero) :where(a,button,[role="tab"],[tabindex],summary,input,textarea,select):focus-visible{
+  outline:2px solid var(--s-accent,#A6B194);outline-offset:3px;}
+:where(.nav__link,.hdr__cta,.rail a,.menu a):focus-visible{outline:2px solid currentColor;outline-offset:4px;border-radius:6px;}
+
+/* ---- press feedback without fighting the magnetic transform */
+.btn{transition:filter var(--pg-fast),background-color var(--pg-fast),border-color var(--pg-fast),color var(--pg-fast),box-shadow var(--pg-mid) var(--pg-ease);}
+.btn:active{filter:brightness(.88);}
+.btn--primary:hover{box-shadow:0 10px 30px -14px color-mix(in srgb,var(--s-accent,#A6B194) 70%,transparent);}
+
+/* ---- Product Lab: the CTA box stays one line until a demo has run */
+.lab-cta{grid-template-rows:0fr auto;transition:grid-template-rows .6s var(--pg-ease),gap .6s var(--pg-ease),padding .6s var(--pg-ease);gap:0;}
+.lab-cta.is-on{grid-template-rows:1fr auto;gap:10px;}
+.lab-cta__body{min-height:0;overflow:hidden;}
+.lab-cta__mini{display:inline-flex;align-items:center;gap:8px;width:fit-content;font-family:var(--font-mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;}
+.lab-cta__mini::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;box-shadow:0 0 10px currentColor;opacity:.8;}
+
+/* ---- Work: a livelier empty viewer */
+#work .viewer__idle{background:
+  radial-gradient(60% 70% at 50% 40%,color-mix(in srgb,var(--s-accent) 10%,transparent),transparent 70%);}
+#work .viewer__idle::before{content:"";position:absolute;inset:8% 10%;border-radius:14px;pointer-events:none;opacity:.5;
+  background:
+    linear-gradient(90deg,transparent,rgba(255,255,255,.05),transparent) 0 0/40% 100% no-repeat,
+    linear-gradient(var(--line),var(--line)) 0 14%/100% 1px no-repeat,
+    linear-gradient(color-mix(in srgb,var(--s-ink) 6%,transparent),color-mix(in srgb,var(--s-ink) 6%,transparent)) 6% 24%/38% 9% no-repeat,
+    linear-gradient(color-mix(in srgb,var(--s-ink) 4%,transparent),color-mix(in srgb,var(--s-ink) 4%,transparent)) 6% 38%/52% 4% no-repeat,
+    linear-gradient(color-mix(in srgb,var(--s-ink) 4%,transparent),color-mix(in srgb,var(--s-ink) 4%,transparent)) 6% 46%/44% 4% no-repeat,
+    linear-gradient(color-mix(in srgb,var(--s-ink) 5%,transparent),color-mix(in srgb,var(--s-ink) 5%,transparent)) 6% 70%/27% 18% no-repeat,
+    linear-gradient(color-mix(in srgb,var(--s-ink) 5%,transparent),color-mix(in srgb,var(--s-ink) 5%,transparent)) 37% 70%/27% 18% no-repeat,
+    linear-gradient(color-mix(in srgb,var(--s-ink) 5%,transparent),color-mix(in srgb,var(--s-ink) 5%,transparent)) 68% 70%/26% 18% no-repeat;
+  border:1px solid var(--line);
+  -webkit-mask-image:radial-gradient(80% 80% at 50% 50%,#000 30%,transparent 85%);mask-image:radial-gradient(80% 80% at 50% 50%,#000 30%,transparent 85%);
+  animation:pgSheen 5.5s ease-in-out infinite;}
+#work .viewer__idle > *{position:relative;}
+@keyframes pgSheen{0%{background-position:-60% 0,0 14%,6% 24%,6% 38%,6% 46%,6% 70%,37% 70%,68% 70%;}60%,100%{background-position:160% 0,0 14%,6% 24%,6% 38%,6% 46%,6% 70%,37% 70%,68% 70%;}}
+#work .viewer__idle-chips button{min-height:40px;padding:9px 16px;display:inline-flex;align-items:center;gap:8px;transition:background .25s,border-color .25s,transform .35s var(--pg-ease);}
+#work .viewer__idle-chips button::after{content:"\2197";opacity:.6;font-size:11px;}
+#work .viewer__idle-chips button:hover{transform:translateY(-2px);background:color-mix(in srgb,var(--s-accent) 16%,transparent);border-color:var(--s-accent);}
+@media (prefers-reduced-motion:reduce){#work .viewer__idle::before{animation:none;}}
+
+/* ---- Work: table rows read as rows */
+#work .beyond__row{transition:background-color var(--pg-fast);}
+#work .beyond__row:hover,#work .beyond__row:focus-visible{background:color-mix(in srgb,var(--s-accent) 7%,transparent);}
+
+/* ---- tap targets on touch screens */
+@media (pointer:coarse){
+  .btn--sm{min-height:42px;}
+  .prop-stop{min-height:40px;min-width:40px;}
+  .lab-tab,.crm-tab{min-height:42px;}
+  .sx__copy{min-height:36px;}
+}
