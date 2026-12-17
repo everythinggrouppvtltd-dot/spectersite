@@ -68,3 +68,16 @@ main section:not(#manifesto):not(.hero) :where(a,button,[role="tab"],[tabindex],
   .lab-tab,.crm-tab{min-height:42px;}
   .sx__copy{min-height:36px;}
 }
+
+/* ---- side rail: only the dots take clicks, so its invisible box never
+   blocks buttons underneath (it covered the Start phone's send button on
+   1180–1366 px screens) */
+.rail.is-shown,.rail.is-shown .rail__list,.rail.is-shown .rail__item{pointer-events:none;}
+.rail.is-shown .rail__tick{pointer-events:auto;position:relative;cursor:pointer;}
+.rail.is-shown .rail__tick::after{content:"";position:absolute;inset:-9px -11px;}
+.rail.is-shown .rail__item:focus-visible{pointer-events:auto;}
+
+/* ---- Start: keep the phone clear of the side rail on laptop widths */
+@media (min-width:1025px) and (max-width:1500px){
+  #contact .sx.contact{padding-right:clamp(40px,10vw,140px);}
+}
