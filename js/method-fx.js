@@ -239,7 +239,7 @@
     }
 
     /* the real path draws itself (act 2), becomes the connector (act 3+) */
-    var drawP = seg(P, 1.4, 2.0);
+    var drawP = seg(P, 1.35, 1.85);
     if (drawP > 0) {
       ctx.lineWidth = 1.6 + boxT * 0.4;
       ctx.strokeStyle = 'rgba(' + ACC + ',' + (0.85 - 0.25 * runT).toFixed(3) + ')';
@@ -273,7 +273,7 @@
     }
 
     /* glyph tiles + connectors (act 4) */
-    var glyA = sm(seg(P, 3.45, 3.95));
+    var glyA = sm(seg(P, 3.4, 3.85));
     var gTiles = [];
     if (glyA > 0) {
       GLYPHS.forEach(function (gl, k) {
@@ -292,13 +292,13 @@
     }
 
     /* nodes: dot → box → extruded module */
-    var dotA = seg(P, 1.4, 2.0);
+    var dotA = seg(P, 1.35, 1.85);
     var items = [];
     NODES.forEach(function (n, i) {
       var at = (n.u - NODES[0].u) / (NODES[NODES.length - 1].u - NODES[0].u);
       if (dotA < at + 0.005 && boxT === 0) return;
-      var slide = P < 3.05 ? 1 : eo(seg(P, 3.1 + i * 0.07, 3.55 + i * 0.07));
-      var lockT = seg(P, 3.5 + i * 0.07, 3.6 + i * 0.07);
+      var slide = P < 3.05 ? 1 : eo(seg(P, 3.1 + i * 0.05, 3.5 + i * 0.05));
+      var lockT = seg(P, 3.45 + i * 0.05, 3.55 + i * 0.05);
       items.push({ n: n, i: i, du: 0, dv: 0, dz: (1 - slide) * 70, a: P < 3.05 ? 1 : 0.25 + 0.75 * slide, lock: P < 3.05 ? 1 : lockT, safe: false });
     });
     if (fsT > 0.3) items.push({ n: SAFE, i: 7, du: 0, dv: 0, dz: P < 3.05 ? 0 : (1 - eo(seg(P, 3.3, 3.7))) * 60, lock: 1, safe: true, a: sm(seg(fsT, 0.3, 0.6)) });
@@ -537,18 +537,48 @@
 
     /* ---------- pinned scrub ---------- */
     var mobile = window.innerWidth <= 900;
-    var spanVH = mobile ? 4 : 5;
+    /* about 70vh of scroll per act: long enough to read, short enough that
+       the section never feels stuck */
+    var spanVH = mobile ? 3 : 3.5;
+    /* phones: don't re-measure when the address bar shows/hides, which made
+       the pinned stage jump */
+    if (ST.config) ST.config({ ignoreMobileResize: true });
     var trig = ST.create({
       trigger: pin, start: 'top top', end: '+=' + (spanVH * 100) + '%',
-      pin: sticky, pinSpacing: true, anticipatePin: 1, scrub: 0.5, invalidateOnRefresh: true, refreshPriority: 1,
-      onUpdate: function (self) { target = self.progress * 5; }
+      pin: sticky, pinSpacing: true, anticipatePin: 1, scrub: true, invalidateOnRefresh: true, refreshPriority: 1,
+      onUpdate: function (self) { if (self.__mxUpdate) self.__mxUpdate(self); else target = self.progress * 5; }
     });
     if (ST.sort) ST.sort();
+
+    /* when scrolling stops between two acts, settle gently on the nearer one
+       so the stage is never left half-way through a transition */
+    var REST = [0.55, 1.88, 2.93, 3.9, 4.7];
+    var idleT = 0, lastInput = 0, snapping = false;
+    function markInput() { lastInput = Date.now(); }
+    window.addEventListener('wheel', markInput, { passive: true });
+    window.addEventListener('touchmove', markInput, { passive: true });
+    window.addEventListener('keydown', markInput);
+    function settle() {
+      if (snapping || !trig.isActive) return;
+      if (Date.now() - lastInput < 160) { idleT = setTimeout(settle, 120); return; }
+      var t = target;
+      if (t < 0.25 || t > 4.85) return;                    /* entering / leaving */
+      var best = REST[0];
+      REST.forEach(function (r) { if (Math.abs(r - t) < Math.abs(best - t)) best = r; });
+      if (Math.abs(best - t) < 0.06) return;
+      var y = trig.start + (trig.end - trig.start) * (best / 5);
+      snapping = true;
+      if (S.lenis) S.lenis.scrollTo(y, { duration: 0.8, onComplete: function () { snapping = false; } });
+      else { window.scrollTo({ top: y, behavior: 'smooth' }); setTimeout(function () { snapping = false; }, 800); }
+      setTimeout(function () { snapping = false; }, 1200);
+    }
+    var baseUpdate = function (self) { target = self.progress * 5; clearTimeout(idleT); if (!snapping) idleT = setTimeout(settle, 220); };
+    trig.__mxUpdate = baseUpdate;
 
     nodes.forEach(function (node, i) {
       function jump() {
         var st = trig.start, en = trig.end;
-        var y = st + (en - st) * ((i + 0.55) / 5);
+        var y = st + (en - st) * (REST[i] / 5);
         if (S.lenis) S.lenis.scrollTo(y, { duration: 1.2 }); else window.scrollTo({ top: y, behavior: 'smooth' });
       }
       node.addEventListener('click', jump);
@@ -577,7 +607,7 @@
       if (!inView || !visible) return;
       dt = Math.min(dt || 0.016, 0.05);
       time += dt;
-      P += (target - P) * Math.min(1, dt * 7);
+      P += (target - P) * Math.min(1, dt * 14);
       if (Math.abs(target - P) < 0.0005) P = target;
       scene.mx += (tmx - scene.mx) * Math.min(1, dt * 2.5);
       scene.my += (tmy - scene.my) * Math.min(1, dt * 2.5);
