@@ -295,3 +295,9 @@
 #method .mx__steps .mstep.is-active .mstep__text,#method .mx__steps .mstep.is-active .mstep__tag{transform:none;filter:none;opacity:1;transition-delay:.18s;}
 #method .mx__col{transition:transform .75s cubic-bezier(.7,0,.2,1);}
 #method.mx--still .mx__steps .mx__w,#method.mx--still .mx__steps .mstep__text,#method.mx--still .mx__steps .mstep__tag{transform:none;filter:none;opacity:1;}
+/* the phone's send button is a real button now */
+#contact .sx__send{appearance:none;border:0;padding:0;cursor:pointer;flex:0 0 auto;width:36px;height:36px;}
+#contact .sx__send:hover{transform:scale(1.08);box-shadow:0 0 18px -2px color-mix(in srgb,var(--s-accent) 70%,transparent);}
+#contact .sx__send:active{transform:scale(.94);}
+#contact .sx__send:focus-visible{outline:2px solid var(--s-accent);outline-offset:3px;}
+@media (pointer:coarse){#contact .sx__send{width:42px;height:42px;}}

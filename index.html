@@ -1953,7 +1953,7 @@
       </div>
 
       <div class="contact__right sx__right">
-        <form class="enq" data-enq novalidate>
+        <form class="enq" id="enqForm" data-enq novalidate>
           <div class="enq__row">
             <label class="field__label" for="enqName">Your name <span aria-hidden="true">*</span></label>
             <input class="field__input" id="enqName" name="name" type="text" autocomplete="name" required data-enq-name aria-describedby="enqNameErr" placeholder="Who are we speaking with?">
@@ -2012,7 +2012,7 @@
             </div>
             <div class="sx__compose">
               <div class="sx__draft" data-sx-draft aria-live="polite"></div>
-              <span class="sx__send" data-sx-sendicon aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M3 20.5 21 12 3 3.5l.02 6.6L15 12 3.02 13.9z"/></svg></span>
+              <button class="sx__send" type="submit" form="enqForm" data-sx-sendicon aria-label="Send this message on WhatsApp"><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M3 20.5 21 12 3 3.5l.02 6.6L15 12 3.02 13.9z"/></svg></button>
             </div>
           </div>
           <p class="sx__cap mono-label">Live preview · exactly what will be sent</p>
